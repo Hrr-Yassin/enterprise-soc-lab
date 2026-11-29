@@ -81,7 +81,7 @@ def main():
         shutil.copy(ROOT / "sensor/tests/traffic.py", work / "traffic.py")
         work.chmod(0o777)
         completed = subprocess.run(
-            [ENGINE, "run", "--rm", "--network", "none", "--cap-add", "NET_ADMIN,NET_RAW",
+            [ENGINE, "run", "--rm", "--network", "none", "--cap-add", "NET_ADMIN", "--cap-add", "NET_RAW",
              "-e", f"RUN={run}", "-v", f"{work}:/work:Z",
              "-v", f"{ROOT / 'sensor/rules'}:/var/lib/soc-sensor/rules:ro,Z",
              "--entrypoint", "sh", IMAGE, "-c", SCRIPT],
