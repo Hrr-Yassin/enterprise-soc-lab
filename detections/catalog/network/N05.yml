@@ -1,0 +1,40 @@
+id: N05
+title: WinRM request to the domain controller from a non-administrative host
+version: 1.0.0
+status: production
+platform: network
+category: lateral-movement
+objective: Detect WS-Management (HTTP /wsman) toward the DC from any host other than the administrative host.
+telemetry:
+  source: Passive Suricata 8.0.8 sensor on virbr-idlab, EVE JSON read by the manager
+  events: ["Suricata http alert 9900205 with soc_sensor idlab-bridge"]
+  prerequisites: [Bridge sensor running (scripts/host/privileged-setup.sh), manager reads /var/log/soc-sensor/eve.json]
+severity: high
+mitre: [T1021.006]
+rule:
+  id: "100705"
+  level: 10
+  xml: |
+    <rule id="100705" level="10">
+      <if_sid>86601</if_sid>
+      <field name="alert.signature_id">^9900205$</field>
+      <field name="soc_sensor">^idlab-bridge$</field>
+      <description>SOC network: $(alert.signature) from $(src_ip) to $(dest_ip):$(dest_port)</description>
+      <mitre><id>T1021.006</id></mitre>
+      <group>suricata,soc_network,</group>
+    </rule>
+validation:
+  method: native-sensor
+  exercise: workstation:NETWS
+  observer: sensor
+  positive: "Test-WSMan from LAB-WS01 to LAB-DC01:5985."
+  control: "PowerShell Remoting from the approved administrative host 192.0.2.1."
+  evidence:
+    positive: {data.alert.signature_id: "^9900205$", data.src_ip: "^192\\.168\\.221\\.20$"}
+    control: {data.event_type: "^http$", data.src_ip: "^192\\.168\\.221\\.1$", data.http.url: "^/wsman"}
+  offline_test: scripts/sensor_test.py replays the same signature in a private network namespace
+false_positives:
+  - Monitoring tools that probe WinRM availability.
+response:
+  - Confirm the user and process on the source, and check DC logons (4624 type 3) from that host.
+references: []

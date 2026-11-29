@@ -1,0 +1,34 @@
+{
+ "detection": "L02",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "type=USER_CMD msg=audit(1795902032.552:331): pid=1093 uid=999 auid=1000 ses=18 subj=unconfined msg='cwd=\"/home/soc\" cmd=2F7573722F62696E2F7472756520736F632D6430332D30393835333264612D706F736974697665 exe=\"/usr/bin/sudo\" terminal=? res=failed'\u001dUID=\"soc-probe\" AUID=\"soc\"",
+     "location": "/var/log/audit/audit.log",
+     "log_format": "audit"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "Nov 28 21:40:26 soc-linux sudo:     root : PWD=/home/soc ; USER=root ; COMMAND=/usr/bin/true soc-d03-098532da-control",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "type=USER_CMD msg=audit(1795902026.280:279): pid=1030 uid=0 auid=1000 ses=17 subj=unconfined msg='cwd=\"/home/soc\" cmd=2F7573722F62696E2F7472756520736F632D6430332D30393835333264612D636F6E74726F6C exe=\"/usr/bin/sudo\" terminal=? res=success'\u001dUID=\"root\" AUID=\"soc\"",
+     "location": "/var/log/audit/audit.log",
+     "log_format": "audit"
+    }
+   ]
+  }
+ ]
+}

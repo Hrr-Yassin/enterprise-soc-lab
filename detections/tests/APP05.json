@@ -1,0 +1,29 @@
+{
+ "detection": "APP05",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP05\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.1\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.813+00:00\",\"action\":\"role_change\",\"actor_role\":\"user\",\"target\":\"lab-098532da\",\"requested_role\":\"admin\",\"decision\":\"deny\",\"reason\":\"insufficient_role\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"control\",\"soc_case\":\"APP05\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.1\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:26.453+00:00\",\"action\":\"role_change\",\"actor_role\":\"admin\",\"target\":\"lab-098532da\",\"requested_role\":\"editor\",\"decision\":\"allow\",\"reason\":\"ok\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

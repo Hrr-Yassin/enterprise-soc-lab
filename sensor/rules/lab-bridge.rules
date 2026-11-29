@@ -1,0 +1,20 @@
+# Enterprise SOC lab policy for the isolated identity-lab bridge (192.0.2.0/24).
+# LAB_ADMIN is the Fedora collector and administrative host, LAB_DC is LAB-DC01 and
+# LAB_CLIENTS are all other lab addresses. The sensor is passive and enforces nothing.
+# SID range 9900200-9900299 is reserved for this sensor. Keep one detection per SID.
+
+alert dns $HOME_NET any -> any any (msg:"SOC LAB DNS query for a disallowed lab namespace"; flow:to_server; dns.query; content:".unapproved.soc.test"; endswith; nocase; classtype:policy-violation; metadata:soc_detection NET-01; sid:9900201; rev:1;)
+
+alert dns $LAB_CLIENTS any -> !$LAB_DNS any (msg:"SOC LAB DNS query sent to a non-approved resolver"; flow:to_server; dns.opcode:0; classtype:policy-violation; metadata:soc_detection NET-02; sid:9900202; rev:1;)
+
+alert tcp $LAB_CLIENTS any -> $LAB_DC ![53,88,135,139,389,445,464,636,3268,3269,5985,9389,49152:65535] (msg:"SOC LAB connection attempt to a non-approved domain controller service"; flow:to_server; flags:S,12; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; metadata:soc_detection NET-03; sid:9900203; rev:1;)
+
+alert udp $LAB_CLIENTS any -> $LAB_DC ![53,88,123,137,138,389,464,3268] (msg:"SOC LAB UDP datagram to a non-approved domain controller port"; threshold:type limit, track by_src, count 1, seconds 60; classtype:policy-violation; metadata:soc_detection NET-04; sid:9900204; rev:1;)
+
+alert http $LAB_CLIENTS any -> $LAB_DC 5985 (msg:"SOC LAB WinRM request to the domain controller from a non-administrative host"; flow:established,to_server; http.uri; content:"/wsman"; startswith; nocase; classtype:policy-violation; metadata:soc_detection NET-05; sid:9900205; rev:1;)
+
+alert smb $LAB_CLIENTS any -> $LAB_DC 445 (msg:"SOC LAB administrative share connection from a workstation to the domain controller"; flow:established,to_server; smb.share; content:"$"; endswith; pcre:"/\x5c(?:ADMIN|[A-Z])\x24$/i"; classtype:policy-violation; metadata:soc_detection NET-06; sid:9900206; rev:1;)
+
+alert tcp $LAB_CLIENTS any -> $LAB_DC ![53,88,135,139,389,445,464,636,3268,3269,5985,9389,49152:65535] (msg:"SOC LAB TCP SYN sweep against non-approved domain controller ports"; flow:to_server; flags:S,12; threshold:type both, track by_src, count 10, seconds 20; classtype:attempted-recon; metadata:soc_detection NET-07; sid:9900207; rev:1;)
+
+alert http $HOME_NET any -> $HOME_NET any (msg:"SOC LAB HTTP request with the CertUtil URL Agent user agent"; flow:established,to_server; http.user_agent; content:"CertUtil URL Agent"; nocase; classtype:policy-violation; metadata:soc_detection NET-08; sid:9900208; rev:1;)

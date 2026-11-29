@@ -1,0 +1,38 @@
+id: A07
+title: Directory object permissions modified
+version: 1.0.0
+status: production
+platform: ad
+category: defense-evasion
+objective: Detect a change to an audited directory object's security descriptor, such as a delegated GenericAll.
+telemetry:
+  source: Windows Security 5136 (Directory Service Changes) on the domain controller
+  events: ["5136 with AttributeLDAPDisplayName nTSecurityDescriptor"]
+  prerequisites: [Directory Service Changes auditing and an audit ACE on the object (scoped to OU=SOC-Validation in this lab)]
+severity: high
+mitre: [T1222.001]
+mitre_note: ATT&CK has no AD-specific DACL technique. T1222.001 is the conventional mapping for directory ACL changes.
+rule:
+  id: "100607"
+  level: 11
+  xml: |
+    <rule id="100607" level="11">
+      <if_sid>60229</if_sid>
+      <field name="win.eventdata.attributeLDAPDisplayName">^nTSecurityDescriptor$</field>
+      <description>SOC lab: Permissions changed on $(win.eventdata.objectDN) by $(win.eventdata.subjectUserName)</description>
+      <mitre><id>T1222.001</id></mitre>
+      <group>soc_ad,soc_policy,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:A07
+  positive: Grant socval-member GenericAll on OU=SOC-Validation. Cleanup removes the ACE.
+  control: Change the OU description (5136 on the description attribute).
+  evidence:
+    positive: {data.win.system.eventID: "^5136$", data.win.eventdata.attributeLDAPDisplayName: "^nTSecurityDescriptor$", data.win.eventdata.objectDN: "^OU=SOC-Validation,"}
+    control: {data.win.system.eventID: "^5136$", data.win.eventdata.attributeLDAPDisplayName: "^description$", data.win.eventdata.attributeValue: "ACL control {run}"}
+false_positives:
+  - Delegation changes made through approved administration tooling.
+response:
+  - Decode the new SDDL, identify added trustees and rights, and revert to the backup security descriptor if unapproved.
+references: ["https://attack.mitre.org/techniques/T1222/001/"]

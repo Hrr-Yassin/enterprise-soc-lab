@@ -1,0 +1,39 @@
+id: W07
+title: Run key persistence value written
+version: 1.0.0
+status: production
+platform: windows
+category: persistence
+objective: Detect a value set under a CurrentVersion\Run or RunOnce key.
+telemetry:
+  source: Sysmon Event 13 (RegistryEvent SetValue)
+  events: ["Sysmon 13 SetValue with TargetObject under \\CurrentVersion\\Run or RunOnce"]
+  prerequisites: [Sysmon registry rules for Run keys]
+severity: high
+mitre: [T1547.001]
+rule:
+  id: "100507"
+  level: 10
+  xml: |
+    <rule id="100507" level="10">
+      <!-- Stock 92300 (level 0) claims Run-key writes first, so attach to it as well. -->
+      <if_sid>61615,92300</if_sid>
+      <field name="win.eventdata.eventType">^SetValue$</field>
+      <field name="win.eventdata.targetObject" type="pcre2">(?i)\\\\CurrentVersion\\\\Run(?:Once)?\\\\</field>
+      <description>SOC lab: Run key value set by $(win.eventdata.image): $(win.eventdata.targetObject)</description>
+      <mitre><id>T1547.001</id></mitre>
+      <group>soc_persistence,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W07
+  positive: Set HKLM Run value SocVal-{run} pointing to C:\Users\Public\soc-{run}-run.exe. Cleanup deletes it.
+  control: Set the same value under HKLM\SOFTWARE\SocLab\Config, which Sysmon also records.
+  evidence:
+    positive: {data.win.system.eventID: "^13$", data.win.eventdata.targetObject: "(?i)CurrentVersion.{1,4}Run.{1,4}SocVal-{run}$"}
+    control: {data.win.system.eventID: "^13$", data.win.eventdata.targetObject: "(?i)SocLab.{1,4}Config.{1,4}SocVal-{run}$"}
+false_positives:
+  - Software installers that register updaters at logon.
+response:
+  - Read the value data, hash the referenced binary, identify the writer and remove the value after triage.
+references: ["https://attack.mitre.org/techniques/T1547/001/"]

@@ -1,0 +1,29 @@
+{
+ "detection": "N08",
+ "cases": [
+  {
+   "name": "positive native capture 582a8b44",
+   "phase": "positive",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:20.039284+0000\",\"flow_id\":149674291020033,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":49724,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:e1n6OqLe+3gD+amcq2yDC8b3onY=\",\"tx_id\":0,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900208,\"rev\":1,\"signature\":\"SOC LAB HTTP request with the CertUtil URL Agent user agent\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-08\"]}},\"ts_progress\":\"request_complete\",\"tc_progress\":\"response_complete\",\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/soc-582a8b44-n08.txt\",\"http_user_agent\":\"CertUtil URL Agent\",\"http_content_type\":\"text/html\",\"http_method\":\"GET\",\"protocol\":\"HTTP/1.1\",\"status\":404,\"length\":315},\"app_proto\":\"http\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":4,\"pkts_toclient\":2,\"bytes_toserver\":349,\"bytes_toclient\":612,\"start\":\"2026-11-29T03:03:20.034848+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":49724,\"dest_port\":5985},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 582a8b44",
+   "phase": "control",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:30.929981+0000\",\"flow_id\":594900790173466,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.20\",\"src_port\":49712,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:8nsWWQQBlWukIz2DyDzOVzGHa98=\",\"tx_id\":0,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/soc-582a8b44-n08c.txt\",\"http_user_agent\":\"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.7920\",\"http_content_type\":\"text/html\",\"http_method\":\"GET\",\"protocol\":\"HTTP/1.1\",\"status\":404,\"length\":315},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

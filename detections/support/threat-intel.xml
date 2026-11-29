@@ -1,0 +1,83 @@
+<!-- Threat intelligence matching against local CDB lists compiled by scripts/ti.py.
+     Every match is enriched locally by the custom-soc-ti integration (group soc_ti_match). -->
+<rule id="100801" level="10">
+  <if_sid>86603</if_sid>
+  <list field="dns.rrname" lookup="match_key">etc/lists/soc-ti-domain</list>
+  <description>SOC TI: DNS query for intelligence-listed domain $(dns.rrname)</description>
+  <group>soc_ti,soc_ti_match,soc_network,</group>
+</rule>
+<rule id="100802" level="9">
+  <!-- Stock DNS, HTTP and TLS children claim those events first, so match under them too.
+       Suricata alerts (86601) keep their specific network detection. -->
+  <if_sid>86600,86602,86603,86604</if_sid>
+  <list field="src_ip" lookup="address_match_key">etc/lists/soc-ti-ipv4</list>
+  <description>SOC TI: Network activity from intelligence-listed address $(src_ip)</description>
+  <group>soc_ti,soc_ti_match,soc_network,</group>
+</rule>
+<rule id="100803" level="10">
+  <!-- Stock DNS, HTTP and TLS children claim those events first, so match under them too.
+       Suricata alerts (86601) keep their specific network detection. -->
+  <if_sid>86600,86602,86603,86604</if_sid>
+  <list field="dest_ip" lookup="address_match_key">etc/lists/soc-ti-ipv4</list>
+  <description>SOC TI: Network activity to intelligence-listed address $(dest_ip)</description>
+  <group>soc_ti,soc_ti_match,soc_network,</group>
+</rule>
+<rule id="100804" level="12">
+  <if_sid>61603</if_sid>
+  <list field="win.eventdata.hashes" lookup="match_key">etc/lists/soc-ti-sha256</list>
+  <description>SOC TI: Process started from an intelligence-listed file hash: $(win.eventdata.image)</description>
+  <group>soc_ti,soc_ti_match,sysmon_event1,</group>
+</rule>
+<rule id="100805" level="10">
+  <if_sid>61650</if_sid>
+  <list field="win.eventdata.queryName" lookup="match_key">etc/lists/soc-ti-domain</list>
+  <description>SOC TI: Endpoint resolved intelligence-listed domain $(win.eventdata.queryName)</description>
+  <group>soc_ti,soc_ti_match,sysmon_event_22,</group>
+</rule>
+<rule id="100806" level="12">
+  <if_sid>550,554</if_sid>
+  <list field="sha256" lookup="match_key">etc/lists/soc-ti-sha256</list>
+  <description>SOC TI: File with an intelligence-listed hash written: $(file)</description>
+  <group>soc_ti,soc_ti_match,syscheck,</group>
+</rule>
+<rule id="100807" level="10">
+  <if_sid>86602</if_sid>
+  <list field="http.hostname" lookup="match_key">etc/lists/soc-ti-domain</list>
+  <description>SOC TI: HTTP request to intelligence-listed host $(http.hostname)</description>
+  <group>soc_ti,soc_ti_match,soc_network,</group>
+</rule>
+<rule id="100810" level="8">
+  <decoded_as>json</decoded_as>
+  <field name="soc_ti_enrichment.indicator">\.+</field>
+  <description>SOC TI enrichment: $(soc_ti_enrichment.type) $(soc_ti_enrichment.indicator), confidence $(soc_ti_enrichment.confidence), sources $(soc_ti_enrichment.sources)</description>
+  <options>no_full_log</options>
+  <group>soc_ti,soc_ti_enrichment,</group>
+</rule>
+<rule id="100811" level="12">
+  <if_sid>100810</if_sid>
+  <field name="soc_ti_enrichment.confidence" type="pcre2">^(?:7[5-9]|[89]\d|100)$</field>
+  <description>SOC TI enrichment: high-confidence $(soc_ti_enrichment.type) $(soc_ti_enrichment.indicator) from $(soc_ti_enrichment.sources)</description>
+  <options>no_full_log</options>
+  <group>soc_ti,soc_ti_enrichment,</group>
+</rule>
+<rule id="100820" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_ti.event">^feed_update$</field>
+  <description>SOC TI: Indicator set rebuilt, $(soc_ti.active) active and $(soc_ti.expired) expired</description>
+  <options>no_full_log</options>
+  <group>soc_ti,soc_platform,</group>
+</rule>
+<rule id="100821" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_ti.event">^source_update$</field>
+  <description>SOC TI: Source $(soc_ti.source) $(soc_ti.status), $(soc_ti.accepted) indicators accepted</description>
+  <options>no_full_log</options>
+  <group>soc_ti,soc_platform,</group>
+</rule>
+<rule id="100822" level="7">
+  <if_sid>100821</if_sid>
+  <field name="soc_ti.status" negate="yes" type="pcre2">^(?:fetched|not-modified)$</field>
+  <description>SOC TI: Source $(soc_ti.source) could not be refreshed ($(soc_ti.status))</description>
+  <options>no_full_log</options>
+  <group>soc_ti,soc_platform,soc_health,</group>
+</rule>

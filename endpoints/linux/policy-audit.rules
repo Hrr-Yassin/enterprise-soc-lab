@@ -1,2 +1,8 @@
 -w /var/lib/soc-lab/policy/service.conf -p wa -k soc_policy_change
 -w /var/lib/soc-lab/policy/control.conf -p wa -k soc_policy_control
+-w /etc/cron.d -p wa -k soc_cron_change
+-w /etc/crontab -p wa -k soc_cron_change
+-w /var/spool/cron -p wa -k soc_cron_change
+-w /var/lib/soc-lab/cron-staging -p wa -k soc_cron_control
+-w /dev/shm -p x -k soc_exec_shm
+-w /var/lib/soc-lab/bin -p x -k soc_exec_control

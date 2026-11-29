@@ -1,0 +1,45 @@
+id: APP02
+title: Application login brute force from one client
+version: 1.0.0
+status: production
+platform: application
+category: credential-access
+objective: Detect six or more failed application logins from the same client address within one minute.
+telemetry:
+  source: Lab inventory application JSON authentication log
+  events: ["app.action=login with app.result=failure"]
+  prerequisites: [The application logs app.client_ip for every login]
+severity: high
+mitre: [T1110.001]
+rule:
+  id: "100402"
+  level: 10
+  xml: |
+    <rule id="100410" level="4">
+      <decoded_as>json</decoded_as>
+      <field name="app.service">^soc-inventory$</field>
+      <field name="app.action">^login$</field>
+      <field name="app.result">^failure$</field>
+      <description>SOC lab: Application login failure for $(app.user) from $(app.client_ip)</description>
+      <group>authentication_failed,soc_application,</group>
+    </rule>
+    <rule id="100402" level="10" frequency="6" timeframe="60">
+      <if_matched_sid>100410</if_matched_sid>
+      <same_field>app.client_ip</same_field>
+      <description>SOC lab: Application login brute force from $(app.client_ip)</description>
+      <mitre><id>T1110.001</id></mitre>
+      <group>authentication_failures,soc_application,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:APP02
+  positive: Six failed logins for lab-analyst from 127.0.0.4.
+  control: Two failed logins and one success from 127.0.0.5.
+  evidence:
+    positive: {data.soc_run: "^{run}$", data.app.client_ip: "^127\\.0\\.0\\.4$"}
+    control: {data.soc_run: "^{run}$", data.app.client_ip: "^127\\.0\\.0\\.5$"}
+false_positives:
+  - Users retrying after a password change, or a load balancer that hides client addresses.
+response:
+  - Check whether any login from the client later succeeded, then rate-limit or block the client.
+references: ["https://attack.mitre.org/techniques/T1110/001/"]

@@ -1,0 +1,39 @@
+id: APP03
+title: SQL injection pattern in an application search
+version: 1.0.0
+status: production
+platform: application
+category: initial-access
+objective: Detect SQL meta-syntax in a user-supplied search value, independent of the application's own validation result.
+telemetry:
+  source: Lab inventory application JSON request log
+  events: ["app.action=search with the raw app.query value"]
+  prerequisites: [The application records the decoded query parameter]
+severity: high
+mitre: [T1190]
+rule:
+  id: "100403"
+  level: 10
+  xml: |
+    <rule id="100403" level="10">
+      <decoded_as>json</decoded_as>
+      <field name="app.service">^soc-inventory$</field>
+      <field name="app.action">^search$</field>
+      <field name="app.query" type="pcre2">(?i)(?:\bunion\b[\s\S]{0,40}\bselect\b|'\s*or\s+'?\w+'?\s*=\s*'?\w|;\s*(?:drop|delete|insert|update)\s|\bsleep\s*\(|--\s|/\*)</field>
+      <description>SOC lab: SQL injection pattern in application search from $(app.client_ip)</description>
+      <mitre><id>T1190</id></mitre>
+      <group>attack,soc_application,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:APP03
+  positive: Search for widget' UNION SELECT user,password FROM accounts-- {run}.
+  control: Search for widget-{run}.
+  evidence:
+    positive: {data.soc_run: "^{run}$", data.soc_phase: "^positive$", data.app.action: "^search$"}
+    control: {data.soc_run: "^{run}$", data.soc_phase: "^control$", data.app.action: "^search$"}
+false_positives:
+  - Free-text fields that legitimately contain SQL keywords, such as documentation searches.
+response:
+  - Review neighbouring requests from the client, confirm the application rejected the input and check database errors.
+references: ["https://attack.mitre.org/techniques/T1190/"]

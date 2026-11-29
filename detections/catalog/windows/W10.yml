@@ -1,0 +1,46 @@
+id: W10
+title: CertUtil download blocked or executed
+version: 1.0.0
+status: production
+platform: windows
+category: command-and-control
+objective: Detect certutil used to download content, whether Defender blocks it or the process runs.
+telemetry:
+  source: Microsoft Defender Operational 1116 and Sysmon Event 1
+  events: ["Defender detection whose path is a certutil -urlcache command line", "Sysmon 1 for certutil with -urlcache and an http(s) URL"]
+  prerequisites: [Defender Operational collection, Sysmon]
+severity: high
+mitre: [T1105]
+rule:
+  id: "100510"
+  level: 12
+  xml: |
+    <rule id="100510" level="12">
+      <if_sid>62123</if_sid>
+      <field name="win.eventdata.path" type="pcre2">(?i)certutil(?:\.exe)?\s.*-urlcache.*https?://</field>
+      <description>SOC lab: Defender blocked a certutil download: $(win.eventdata.threat Name)</description>
+      <mitre><id>T1105</id></mitre>
+      <group>soc_execution,soc_c2,</group>
+    </rule>
+    <rule id="100520" level="10">
+      <if_group>sysmon_event1</if_group>
+      <field name="win.eventdata.image" type="pcre2">(?i)\\\\certutil\.exe$</field>
+      <field name="win.eventdata.commandLine" type="pcre2">(?i)-urlcache.*\s-f\s.*https?://</field>
+      <description>SOC lab: certutil downloaded content from a URL</description>
+      <mitre><id>T1105</id></mitre>
+      <group>soc_execution,soc_c2,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W10
+  positive: certutil -urlcache -f http://192.0.2.10:5985/soc-{run}.txt; Defender blocks the launch.
+  control: certutil -hashfile on HOSTNAME.EXE, a benign certutil use recorded by Sysmon.
+  evidence:
+    positive: {data.win.eventdata.path: "soc-{run}\\.txt"}
+    control: {data.win.system.eventID: "^1$", data.win.eventdata.commandLine: "(?i)-hashfile"}
+  native_finding: "Defender (Trojan:Win32/Ceprolad.A) blocks the download before the process starts, so rule 100520 is replay-tested only."
+false_positives:
+  - Administrators using certutil to fetch certificate revocation lists.
+response:
+  - Find the parent process and the URL, check whether a file was written and block the source if it is external.
+references: ["https://attack.mitre.org/techniques/T1105/"]

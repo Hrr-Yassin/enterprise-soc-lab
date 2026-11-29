@@ -1,15 +1,36 @@
 # Engineering progress
 
-## Baseline and investigation
+The 29 November 2026 continuation restored the release gate from the worktree. The 41-case native result comes from three retained campaigns. This round checked the saved manager XML, public evidence, local regression suite, certificate files, and incident audit chain without restarting the lab.
 
-On 25 November 2026 the first run passed seven of ten scenarios. Three positives reached the manager archive without producing the expected indexed alerts. The investigations record the original evidence and the subsequent retest. [Baseline](docs/evidence/run-0cee9232.json) · [Investigations](docs/incidents/)
+| Acceptance | Status | Evidence and scope |
+| --- | --- | --- |
+| Catalog, compilation and coverage | VERIFIED | 41 detections, zero validation errors or warnings, generated XML matches the catalog, and the saved manager XML matches. All 26 ATT&CK entries agree with metadata and retained verdicts. [Catalog](docs/detection-catalog.md) · [Navigator layer](docs/evidence/attack-layer.json) |
+| Retained end-to-end detection | VERIFIED | 41 attributable positives with 41 received, settled controls and zero control or unattributed target alerts. Native evidence also covers L03 and A06, whose FIM records use an agent protocol outside the corpus injector. [Campaign verdicts](docs/evidence/detections-status.json) |
+| Isolated replay and CI | PARTIALLY VERIFIED | Corpus and compiled-rule parity verified locally. The full corpus replay is a GitHub Actions gate. Local disposable-container execution was blocked by sandbox access. [Replay instructions](docs/detection-engineering.md) |
+| Local regression | VERIFIED | Static checks and 36 unit tests passed. Verified cases include missing and duplicate control receipts, exact sequence completeness, scope-bound approval, release verification, probe errors, and expiry after IOC normalization. |
+| Endpoint and native telemetry | VERIFIED | The retained runtime observed three connected agents and native Windows Security, Sysmon, AD, Linux, and bridge EVE intake. The host SELinux kernel flag was enforcing during the continuation. [Windows integration](docs/windows-ad-integration.md) · [Bridge sensor](docs/network-sensor.md) |
+| Fresh guest and service state | BLOCKED | The current session could not access Podman, Docker, libvirt, the dashboard loopback listener, or the user systemd bus. Current endpoint, ingest-path, timer execution, and visible browser checks remain pending. |
+| Incident workflows | PARTIALLY VERIFIED | Retained Linux containment and rollback succeeded, and the local audit chain verified for 117 records. The revised approval scope and release checks passed offline regression. Live endpoint verification of that change remains open. [Incident response](docs/incident-response.md) |
+| Windows response | NOT IMPLEMENTED | Windows endpoint collection is operational in the retained evidence. The Windows containment executor is absent. |
+| Threat intelligence | PARTIALLY VERIFIED | Retained validation confirmed 22 active match or enrichment alerts, zero after expiry, and zero remaining active test indicators. Offline regression confirmed normalization, source deduplication and expiry. A fresh live check of the current matching rules and scheduled ingestion remains open. [TI](docs/threat-intelligence.md) |
+| Threat hunting | VERIFIED | Ten retained query results and the runtime dashboard agree. H09 inspected the newest 2,000 of 3,357 matches and H10 returned zero. Hypotheses are marked separately from confirmed operational findings and explained lab activity. [Queries](hunting/hunts.yml) · [Runtime capture](docs/evidence/screenshots/upgrade-hunting-20261129.png) |
+| Dashboards and roles | PARTIALLY VERIFIED | Retained API tests passed 55 of 55 expectations across L1, L2, IR, admin, and auditor. The administrator has full access in that matrix. Retained L1 and auditor browser sessions displayed detection data. Fresh UI checks for the other roles and public captures of the AD, network, incident workflow, and intelligence boards remain open. |
+| Recovery and retention | PARTIALLY VERIFIED | Encrypted isolated restore passed 27 of 27 checks in 52.7 s. The seven-day alert policy was installed and verified. Scheduled backup retention was configured. Full-interval expiry and host-loss recovery remain unobserved. |
+| Monitoring and certificates | PARTIALLY VERIFIED | Retained monitoring covered backend outage and recovery. Offline checks exercised failed and inactive timer paths. All four calendar expressions parse. Five stored X.509 certificates remain valid for at least 30 days. Live TLS presentation, repeated job success, and silence from a connected endpoint remain open. |
+| Reproducibility | PARTIALLY VERIFIED | Pinned images, local checks, baseline deployment and isolated recovery are documented. A clean deployment of the complete upgrade has yet to be exercised. [Deployment](docs/deployment.md) |
 
-## Native acceptance
+## Performance and recovery
 
-Archived events guided corrections to D03 (sudo), D05 (systemd) and D09 (Auditd policy write). A separately watched control file established receipt of the D09 control. Native replay identified the stock rule that took precedence for D09. Run `9007ca4b` then passed 10/10 with ten indexed positives, 17 manager records across ten negative controls and zero control or unattributed target matches. Six archived records passed native Logtest. [Acceptance](docs/evidence/run-9007ca4b.json) · [Replay](docs/evidence/logtest-9007ca4b.json)
+| Rate (EPS) | Unique indexed / generated | End-to-end p95 |
+| ---: | ---: | ---: |
+| 50 | 1,500 / 1,500 | 4.355 s |
+| 100 | 3,000 / 3,000 | 8.390 s |
+| 200 | 6,000 / 6,000 | 9.373 s |
+| 400 | 12,000 / 12,000 | 3.770 s |
+| 800 | 23,804 / 24,000 | 4.496 s |
 
-Visible Chromium verified dashboard authentication, Operations panels and the active Debian agent. Seven snapshots bracketed the acceptance workload. [Dashboard captures](docs/evidence/screenshots/) · [Measurements](docs/resources.md)
+Each stage lasted 30 seconds. The 800 EPS stage reported 196 missing unique events and one duplicate at cutoff. Analysisd counted 24,071 processed events across the manager, including unrelated traffic. The run lacked per-sequence receipts at intermediate hops, so it cannot locate the delivery gap. The exact-sequence regression now prevents duplicates from hiding missing events in future index measurements. A provisional 200 EPS ceiling provides headroom below the complete 400 EPS burst. Sustained capacity remains unmeasured.
 
-## Portfolio release candidate
+After a controlled restart, the manager took 32.6 s to reach readiness with 1,496 of 1,500 events indexed. The indexer took 35.4 s with 1,500 of 1,500 indexed. Neither result establishes availability during whole-host loss. The exercise controls support case-specific false-positive and false-negative counts. A representative benign-workload false-positive rate remains unmeasured. [KPI evidence](docs/evidence/kpis.json)
 
-The release includes deployment and troubleshooting instructions, an architecture diagram, a five-minute demonstration, three investigations in Markdown and PDF, 20 interview questions, English and French CV bullets, and a LinkedIn description. The local static checks and all 25 automated tests passed against the release tree. Windows and Sysmon validation uses labeled fixtures. A clean-room deployment remains open. [Handoff](HANDOFF.md)
+The earlier portfolio baseline retained seven live guest exercises, three fixtures and six Logtest results. [Baseline](docs/evidence/run-9007ca4b.json) · [Native Logtest](docs/evidence/logtest-9007ca4b.json)

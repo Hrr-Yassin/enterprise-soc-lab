@@ -1,78 +1,71 @@
-# Enterprise SOC & Detection Engineering Lab
+# Enterprise SOC and Detection Engineering Lab
 
-**A single-host SOC lab that turns Linux and network telemetry into Wazuh alerts and uses that evidence in simulated incident investigations.**
+A Fedora-based SOC lab for Linux, Windows, Active Directory, and inter-VM network telemetry. Wazuh correlates endpoint events and Suricata EVE records. The repository includes detection rules, captured telemetry replay, incident workflows, threat intelligence, and operational dashboards.
 
-[Verified results](#verified-results) · [Architecture](#architecture) · [Reproduce locally](#reproduce-locally) · [Investigations](#investigations)
+[Evidence](#evidence) · [Dashboards](#dashboards) · [Architecture](#architecture) · [Reproduce locally](#reproduce-locally) · [Limits](#limits)
 
-[![Wazuh Operations dashboard showing ten verified scenarios, alert severity, and investigation summaries](docs/evidence/screenshots/operations-9007ca4b.png)](docs/evidence/screenshots/operations-9007ca4b.png)
+## Evidence
 
-*Wazuh Operations dashboard from run `9007ca4b`, showing alert evidence, detection coverage, and the three simulated investigations.*
-
-## Verified results
-
-| Check | Result |
+| Capability | Observed result |
 | --- | --- |
-| End-to-end detection | **10/10** in run `9007ca4b`. Ten indexed positives, 17 manager records across ten negative controls, zero control target matches, and zero unattributed target matches. |
-| Native Wazuh Logtest | **6/6** archived inputs. D03, D05 and D09 each had a positive and a control. |
-| Local automated validation | **25 tests passed** plus static rule, endpoint, image digest and script checks. |
-| Incident response | **Three simulated investigations** with findings, timelines, containment decisions and evidence references in Markdown and PDF. |
+| Native detections | **41/41** across Linux (9), Windows (10), Active Directory (8), network (8), and application telemetry (6). Three retained campaigns recorded attributable positive alerts and received, settled negative controls. The controls and unattributed activity generated zero target alerts. [Detection catalog](docs/detection-catalog.md) · [Run evidence](docs/evidence/detections-status.json) |
+| Detection regression | 39 corpus-backed detections have positive and negative cases for disposable, network-disabled Wazuh replay. Two file-integrity detections use native agent evidence. [Replay details](docs/detection-engineering.md) · [GitHub Actions](https://github.com/Hrr-Yassin/enterprise-soc-lab/actions/workflows/validate.yml) |
+| ATT&CK and hunting | **26** techniques and sub-techniques have evidence tied to tested behavior. **10** hunts ran against indexed alerts. [ATT&CK coverage](docs/mitre-coverage.md) · [Hunt definitions](hunting/hunts.yml) |
+| Incident response | The retained Linux exercise traced assignment, evidence collection, separate approval, containment, rollback verification, and closure. The local audit chain verified across **117** records. [Incident workflow](docs/incident-response.md) |
+| Threat intelligence | The retained exercise observed **22** matched or enriched alerts with active lab indicators and zero after expiry. [Intelligence workflow](docs/threat-intelligence.md) |
+| Operational controls | **55/55** API authorization checks across five roles and **27/27** isolated restore checks in **52.7 s**. [Acceptance record](PROGRESS.md) |
 
-Seven scenarios generated live telemetry on the Debian guest. Three used labeled log fixtures: SSH correlation, Windows Security 4732 and Sysmon ProcessCreate. Wazuh decoded and indexed the Windows-shaped fixtures from Linux. Native Windows and Sysmon collection is a future milestone for a dedicated authorized guest.
+The accepted native exercises measured p95 source-action to indexed-alert latency of **3.566 s** across 36 measurable cases. [KPI evidence](docs/evidence/kpis.json)
 
-[Accepted run](docs/evidence/run-9007ca4b.json) · [Native replay](docs/evidence/logtest-9007ca4b.json) · [Baseline run](docs/evidence/run-0cee9232.json) · [Detection coverage matrix](docs/detection-coverage.md)
+| Ingestion and recovery | Measurement |
+| --- | --- |
+| 50–400 EPS, 30 seconds per stage | Reported complete delivery of the synthetic log stream. End-to-end p95 ranged from 3.770 to 9.373 s. |
+| 800 EPS, 30 seconds | Estimated 23,804 of 24,000 unique events indexed with one reported duplicate. |
+| Manager restart | 32.6 s to readiness, 1,496 of 1,500 test events indexed. |
+| Indexer restart | 35.4 s to readiness, 1,500 of 1,500 test events indexed. |
+
+Use **200 EPS** as a provisional planning ceiling for this hardware and telemetry mix. The retained bursts do not establish sustained capacity. [Performance scope and gaps](PROGRESS.md#performance-and-recovery)
+
+## Dashboards
+
+[![Wazuh dashboard showing native Linux and Windows endpoint activity and Windows event channels](docs/evidence/screenshots/upgrade-endpoints-20261129.png)](docs/evidence/screenshots/upgrade-endpoints-20261129.png)
+
+Visible Chromium captured this 24-hour view from the running lab. The view includes earlier service interruptions and subsequent endpoint recovery.
+
+[Detection validation and ATT&CK](docs/evidence/screenshots/upgrade-detections-20261129.png) · [Threat hunting](docs/evidence/screenshots/upgrade-hunting-20261129.png) · [Performance and resources](docs/evidence/screenshots/upgrade-performance-20261129.png) · [Baseline Operations](docs/evidence/screenshots/operations-9007ca4b.png)
 
 ## Architecture
 
-The lab runs on Fedora with rootless Podman and KVM.
+![Fedora host with an isolated Debian guest, Windows identity bridge, Wazuh stack, and passive network sensor](assets/architecture-v2.svg)
 
-| Component | Role |
-| --- | --- |
-| Wazuh 4.14.10 | Manager and Filebeat for detection and delivery, one indexer, and HTTPS dashboard |
-| Dedicated Debian guest | Wazuh agent, file integrity monitoring, Auditd, rsyslog, and a small test application |
-| Suricata | Passive EVE JSON collection on the guest's loopback network |
-| Windows and Sysmon | EventChannel-shaped detection fixtures and a dedicated-guest onboarding guide |
+- Fedora runs the pinned Wazuh manager, Filebeat, indexer, and HTTPS dashboard in rootless Podman. The dashboard listens on host loopback at `https://127.0.0.1:8443`.
+- The dedicated Debian `soc-linux` guest collects Auditd, file integrity, syslog, and application telemetry. The existing Windows 11 and Windows Server 2022 endpoints send native EventChannel and Sysmon events. The server also supplies domain-controller audit telemetry.
+- A bridge-scoped relay forwards the Windows agent channel. Suricata 8 records traffic on the isolated identity bridge, including EVE alerts, DNS, and flows. The management APIs stay inside the Podman network.
+- Scheduled jobs perform health monitoring, triage, intelligence refresh, and encrypted backups. The analyst dashboards read endpoint, case, intelligence, hunt, and performance indices.
 
-The dashboard listens on `https://127.0.0.1:8443`. The indexer and manager API stay on an internal Podman network. The Debian guest sends authenticated agent traffic through a loopback-only relay. Suricata captures the exercise traffic on the guest loopback interface.
-
-![Fedora SOC lab topology showing the Debian guest, Podman services and loopback listeners](assets/architecture.svg)
-
-The central services share a single host and indexer. This lab validates detection behavior for the observed exercise traffic. Wider sensor placement, operator access controls, telemetry loss monitoring and capacity tests are future work. [Architecture and data flow](docs/architecture.md) · [Deployment decision](docs/adr-001-deployment.md) · [Security limitations](SECURITY.md)
-
-During the accepted run, seven samples showed the indexer using 1.095–1.098 GB RAM, the manager using 36.95–55.03% CPU, and the guest using 369.7–370.3 MiB resident memory. The guest overlay occupied 484 MiB. [Measurement method and per-service results](docs/resources.md)
+[Windows and AD integration](docs/windows-ad-integration.md) · [Bridge sensor](docs/network-sensor.md) · [Incident response](docs/incident-response.md) · [Threat intelligence](docs/threat-intelligence.md)
 
 ## Reproduce locally
 
-For a new installation, follow the deployment guide for Fedora dependencies, private credentials and PKI, and Linux guest enrollment. In the project root, run the same static and unit checks as CI. [Deployment guide](docs/deployment.md) · [Troubleshooting](docs/troubleshooting.md)
+Run the static checks and isolated Wazuh replay with Python and a local container engine. Replay uses the pinned image and repository fixtures.
 
-~~~sh
+```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python3 -B scripts/validate.py
-python3 -B -m unittest discover -s tests -v
-~~~
+python -B scripts/validate.py
+python -B scripts/detections.py validate
+python -B scripts/detections.py build --check
+python -B -m unittest discover -s tests
+python -B scripts/detections.py replay --isolated
+```
 
-Once the stack and Linux endpoint are provisioned, require an active endpoint and run the detection exercise.
+For a running lab, follow the deployment guide and reuse the existing Windows guests if you have them. Verify Wazuh readiness and the dedicated Linux agent with `./scripts/soc.sh health --wait 120 --require-agent soc-linux`. The Windows and sensor guides describe the bridge relay, audit sources, and private configuration. [Deployment](docs/deployment.md) · [Troubleshooting](docs/troubleshooting.md)
 
-~~~sh
-./scripts/soc.sh health --wait 120 --require-agent soc-linux &&
-python3 -B scripts/run_scenarios.py
-~~~
+## Limits
 
-The runner saves indexed alert references and control receipt evidence under the ignored `local-results/` directory. Keep raw archives, credentials, keys and guest disks private.
+One host and one indexer are single points of failure. Manager restart delivery fell short by four events and the 800 EPS stage showed loss at the measurement cutoff. Complete clean-room deployment and sustained load remain open. Fresh endpoint, scheduler, and UI checks after this continuation require access to the lab host. [Acceptance record](PROGRESS.md)
 
-## Investigations
+The repository includes the verified Linux response path. Windows account response and full-interval automatic retention still need acceptance. Bridge capture covers the identity segment and observes encrypted protocols through metadata. [Incident scope](docs/incident-response.md) · [Network scope](docs/network-sensor.md)
 
-The live Agents page showed `soc-linux` active on Debian 12. The screenshot masks the agent IP address. [Agents capture](docs/evidence/screenshots/agents-9007ca4b.png)
-
-| Investigation | Evidence |
-| --- | --- |
-| SOC-01 · Identity escalation signals | [Report](docs/incidents/01-identity.md) · [PDF](docs/incidents/01-identity.pdf) |
-| SOC-02 · File and service changes | [Report](docs/incidents/02-integrity.md) · [PDF](docs/incidents/02-integrity.pdf) |
-| SOC-03 · Network policy and denied export | [Report](docs/incidents/03-network-policy.md) · [PDF](docs/incidents/03-network-policy.pdf) |
-
-## Demonstration and interview
-
-[Five-minute demo](docs/demo.md) · [20 interview questions and answers](docs/interview.md) · [CV and LinkedIn copy](docs/portfolio.md) · [Resource measurements](docs/resources.md)
-
-[Windows and Sysmon future milestone](endpoints/windows/README.md) · [Roadmap](ROADMAP.md) · [Engineering progress](PROGRESS.md) · [Handoff](HANDOFF.md)
+[Earlier investigations](docs/incidents/) · [Five-minute demo](docs/demo.md) · [Interview notes](docs/interview.md) · [Handoff](HANDOFF.md)

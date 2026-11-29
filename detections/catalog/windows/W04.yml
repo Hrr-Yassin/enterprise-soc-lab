@@ -1,0 +1,37 @@
+id: W04
+title: Scheduled task created to run from a user-writable path
+version: 1.0.0
+status: production
+platform: windows
+category: persistence
+objective: Detect a new scheduled task whose action executes from Users, AppData, Temp or non-Microsoft ProgramData.
+telemetry:
+  source: Windows Security 4698 (Other Object Access Events auditing)
+  events: ["4698 TaskContent with an Exec Command in a user-writable directory"]
+  prerequisites: [Other Object Access Events success auditing]
+severity: high
+mitre: [T1053.005]
+rule:
+  id: "100504"
+  level: 10
+  xml: |
+    <rule id="100504" level="10">
+      <if_sid>60228</if_sid>
+      <field name="win.eventdata.taskContent" type="pcre2">(?i)Command(?:\x3e|\x26gt;)[^\x3c\x26]*\\\\(?:Users|AppData|Temp|ProgramData\\\\(?!Microsoft))\\\\</field>
+      <description>SOC lab: Scheduled task $(win.eventdata.taskName) runs from a user-writable path</description>
+      <mitre><id>T1053.005</id></mitre>
+      <group>soc_persistence,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W04
+  positive: Register SocVal-{run}-p whose action is C:\Users\Public\soc-{run}-task.exe, triggered in 2030.
+  control: Register SocVal-{run}-c whose action is C:\Windows\System32\HOSTNAME.EXE.
+  evidence:
+    positive: {data.win.system.eventID: "^4698$", data.win.eventdata.taskName: "SocVal-{run}-p$"}
+    control: {data.win.system.eventID: "^4698$", data.win.eventdata.taskName: "SocVal-{run}-c$"}
+false_positives:
+  - Software that installs per-user update tasks under AppData.
+response:
+  - Export the task XML, identify its author and binary, disable it and preserve the binary before deletion.
+references: ["https://attack.mitre.org/techniques/T1053/005/"]

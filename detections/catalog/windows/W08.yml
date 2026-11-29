@@ -1,0 +1,38 @@
+id: W08
+title: Local Windows account created
+version: 1.0.0
+status: production
+platform: windows
+category: persistence
+objective: Detect creation of a local SAM account on a workstation or member server.
+telemetry:
+  source: Windows Security 4720 (User Account Management auditing)
+  events: ["4720 whose targetDomainName is not the IDLAB domain"]
+  prerequisites: [User Account Management success auditing]
+severity: medium
+mitre: [T1136.001]
+rule:
+  id: "100508"
+  level: 8
+  xml: |
+    <rule id="100508" level="8">
+      <if_sid>60109</if_sid>
+      <field name="win.system.eventID">^4720$</field>
+      <field name="win.eventdata.targetDomainName" negate="yes">^IDLAB$</field>
+      <description>SOC lab: Local account $(win.eventdata.targetUserName) created on $(win.system.computer)</description>
+      <mitre><id>T1136.001</id></mitre>
+      <group>soc_identity,soc_persistence,</group>
+    </rule>
+validation:
+  method: native
+  exercise: workstation:W08
+  positive: New-LocalUser creates the disabled account socnew-{run}. Cleanup removes it.
+  control: Change the description of the existing fixture socval-member (4738).
+  evidence:
+    positive: {data.win.system.eventID: "^4720$", data.win.eventdata.targetUserName: "^socnew-{run}$"}
+    control: {data.win.system.eventID: "^4738$", data.win.eventdata.targetUserName: "^socval-member$"}
+false_positives:
+  - Imaging, OEM setup and approved local service accounts.
+response:
+  - Confirm the creator and purpose, check group memberships and disable the account if it is not approved.
+references: ["https://attack.mitre.org/techniques/T1136/001/"]

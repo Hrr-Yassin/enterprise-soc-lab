@@ -12,9 +12,15 @@
   </client>
   <client_buffer>
     <disabled>no</disabled>
-    <queue_size>5000</queue_size>
-    <events_per_second>200</events_per_second>
+    <queue_size>50000</queue_size>
+    <!-- Wazuh's agent maximum. Bounded load stages stay below it. -->
+    <events_per_second>1000</events_per_second>
   </client_buffer>
+  <labels>
+    <label key="soc.role">linux-server</label>
+    <label key="soc.criticality">medium</label>
+    <label key="soc.zone">soc-isolated</label>
+  </labels>
   <rootcheck><disabled>yes</disabled></rootcheck>
   <sca><enabled>no</enabled></sca>
   <syscheck>
@@ -27,6 +33,8 @@
   <localfile><location>/var/log/soc-lab/auth-fixture.log</location><log_format>syslog</log_format></localfile>
   <localfile><location>/var/log/soc-lab/windows-fixture.jsonl</location><log_format>json</log_format></localfile>
   <localfile><location>/var/log/soc-lab/app.jsonl</location><log_format>json</log_format></localfile>
+  <localfile><location>/var/log/soc-lab/load.jsonl</location><log_format>json</log_format></localfile>
+  <localfile><location>/var/log/soc-lab/response.jsonl</location><log_format>json</log_format></localfile>
   <localfile><location>/var/log/soc-lab/suricata/eve.json</location><log_format>json</log_format></localfile>
   <localfile><location>/var/log/audit/audit.log</location><log_format>audit</log_format></localfile>
 </ossec_config>

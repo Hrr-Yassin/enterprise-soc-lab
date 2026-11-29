@@ -1,0 +1,33 @@
+{
+  "attack": "Enterprise ATT&CK, techniques referenced by this catalog",
+  "tactics": ["initial-access", "execution", "persistence", "privilege-escalation", "defense-evasion",
+              "credential-access", "discovery", "lateral-movement", "collection", "command-and-control", "impact"],
+  "techniques": {
+    "T1021.002": {"name": "Remote Services: SMB/Windows Admin Shares", "tactics": ["lateral-movement"]},
+    "T1021.006": {"name": "Remote Services: Windows Remote Management", "tactics": ["lateral-movement"]},
+    "T1027.010": {"name": "Obfuscated Files or Information: Command Obfuscation", "tactics": ["defense-evasion"]},
+    "T1046": {"name": "Network Service Discovery", "tactics": ["discovery"]},
+    "T1053.003": {"name": "Scheduled Task/Job: Cron", "tactics": ["execution", "persistence", "privilege-escalation"]},
+    "T1053.005": {"name": "Scheduled Task/Job: Scheduled Task", "tactics": ["execution", "persistence", "privilege-escalation"]},
+    "T1059.001": {"name": "Command and Scripting Interpreter: PowerShell", "tactics": ["execution"]},
+    "T1070.001": {"name": "Indicator Removal: Clear Windows Event Logs", "tactics": ["defense-evasion"]},
+    "T1098": {"name": "Account Manipulation", "tactics": ["persistence", "privilege-escalation"]},
+    "T1098.007": {"name": "Account Manipulation: Additional Local or Domain Groups", "tactics": ["persistence", "privilege-escalation"]},
+    "T1105": {"name": "Ingress Tool Transfer", "tactics": ["command-and-control"]},
+    "T1110.001": {"name": "Brute Force: Password Guessing", "tactics": ["credential-access"]},
+    "T1110.003": {"name": "Brute Force: Password Spraying", "tactics": ["credential-access"]},
+    "T1136.001": {"name": "Create Account: Local Account", "tactics": ["persistence"]},
+    "T1136.002": {"name": "Create Account: Domain Account", "tactics": ["persistence"]},
+    "T1190": {"name": "Exploit Public-Facing Application", "tactics": ["initial-access"]},
+    "T1222.001": {"name": "File and Directory Permissions Modification: Windows File and Directory Permissions Modification", "tactics": ["defense-evasion"]},
+    "T1484.001": {"name": "Domain or Tenant Policy Modification: Group Policy Modification", "tactics": ["defense-evasion", "privilege-escalation"]},
+    "T1531": {"name": "Account Access Removal", "tactics": ["impact"]},
+    "T1543.002": {"name": "Create or Modify System Process: Systemd Service", "tactics": ["persistence", "privilege-escalation"]},
+    "T1543.003": {"name": "Create or Modify System Process: Windows Service", "tactics": ["persistence", "privilege-escalation"]},
+    "T1547.001": {"name": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder", "tactics": ["persistence", "privilege-escalation"]},
+    "T1548.003": {"name": "Abuse Elevation Control Mechanism: Sudo and Sudo Caching", "tactics": ["privilege-escalation", "defense-evasion"]},
+    "T1558.003": {"name": "Steal or Forge Kerberos Tickets: Kerberoasting", "tactics": ["credential-access"]},
+    "T1558.004": {"name": "Steal or Forge Kerberos Tickets: AS-REP Roasting", "tactics": ["credential-access"]},
+    "T1565.001": {"name": "Data Manipulation: Stored Data Manipulation", "tactics": ["impact"]}
+  }
+}

@@ -1,0 +1,39 @@
+id: L03
+title: Monitored inventory file changed
+version: 1.1.0
+status: production
+platform: linux
+category: impact
+objective: Detect a content change to the protected inventory file using real-time FIM.
+telemetry:
+  source: Wazuh FIM (syscheck, real time, report_changes)
+  events: ["syscheck modification of /var/lib/soc-lab/files/inventory.txt"]
+  prerequisites: [syscheck realtime on /var/lib/soc-lab/files]
+severity: medium
+mitre: [T1565.001]
+rule:
+  id: "100104"
+  level: 9
+  xml: |
+    <rule id="100104" level="9">
+      <if_sid>550</if_sid>
+      <field name="file" type="pcre2">^/var/lib/soc-lab/files/inventory\.txt$</field>
+      <description>SOC lab: Monitored inventory file changed</description>
+      <mitre><id>T1565.001</id></mitre>
+      <group>syscheck,syscheck_entry_modified,soc_integrity,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:D04
+  replay: not-applicable
+  replay_note: FIM events use the Wazuh integrity protocol and cannot be replayed through Logtest.
+  positive: Append a run marker to inventory.txt.
+  control: Append the same marker to notes.txt in the same monitored directory.
+  evidence:
+    positive: {syscheck.path: "inventory\\.txt$", syscheck.diff: "lab change {run}"}
+    control: {syscheck.path: "notes\\.txt$", syscheck.diff: "lab change {run}"}
+false_positives:
+  - Approved inventory updates. Compare against change tickets and the previous hash.
+response:
+  - Compare hashes and the diff, identify the writer from Auditd or the deployment record, restore if unauthorized.
+references: ["https://attack.mitre.org/techniques/T1565/001/"]

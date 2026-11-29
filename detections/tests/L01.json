@@ -1,0 +1,94 @@
+{
+ "detection": "L01",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "Nov 28 21:40:30 soc-linux sshd[1069]: Invalid user lab-098532da from 127.0.0.2 port 55781",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:30 soc-linux sshd[1075]: Invalid user lab-098532da from 127.0.0.2 port 47501",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:31 soc-linux sshd[1081]: Invalid user lab-098532da from 127.0.0.2 port 35901",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:31 soc-linux sshd[1084]: Invalid user lab-098532da from 127.0.0.2 port 40937",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:31 soc-linux sshd[1078]: Invalid user lab-098532da from 127.0.0.2 port 55521",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:30 soc-linux sshd[1072]: Invalid user lab-098532da from 127.0.0.2 port 33483",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:32 soc-linux sshd[1087]: Invalid user lab-098532da from 127.0.0.2 port 47717",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:32 soc-linux sshd[1090]: Invalid user lab-098532da from 127.0.0.2 port 49633",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "Nov 28 21:40:24 soc-linux sshd[1010]: Invalid user lab-098532da from 127.0.0.3 port 44029",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:24 soc-linux sshd[1013]: Invalid user lab-098532da from 127.0.0.3 port 46667",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:24 soc-linux sshd[1016]: Invalid user lab-098532da from 127.0.0.3 port 55583",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:25 soc-linux sshd[1019]: Invalid user lab-098532da from 127.0.0.3 port 54051",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:25 soc-linux sshd[1022]: Invalid user lab-098532da from 127.0.0.3 port 35165",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:25 soc-linux sshd[1025]: Invalid user lab-098532da from 127.0.0.3 port 52487",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    },
+    {
+     "event": "Nov 28 21:40:26 soc-linux sshd[1028]: Invalid user lab-098532da from 127.0.0.3 port 48563",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    }
+   ]
+  }
+ ]
+}

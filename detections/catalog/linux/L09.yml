@@ -1,0 +1,39 @@
+id: L09
+title: Binary executed from shared memory
+version: 1.0.0
+status: production
+platform: linux
+category: execution
+objective: Detect execution of a file stored in /dev/shm, a world-writable memory-backed directory.
+telemetry:
+  source: Linux Auditd execve SYSCALL
+  events: ["SYSCALL execve success=yes with key soc_exec_shm"]
+  prerequisites: [audit watch -w /dev/shm -p x -k soc_exec_shm]
+severity: high
+mitre: []
+mitre_note: Execution location is a staging heuristic. It does not identify one ATT&CK technique on its own.
+rule:
+  id: "100209"
+  level: 10
+  xml: |
+    <rule id="100209" level="10">
+      <if_sid>80700,92600</if_sid>
+      <field name="audit.type" type="pcre2">^SYSCALL$</field>
+      <field name="audit.key" type="pcre2">^soc_exec_shm$</field>
+      <field name="audit.success" type="pcre2">^yes$</field>
+      <description>SOC lab: A binary was executed from /dev/shm</description>
+      <group>audit,soc_execution,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:L09
+  positive: Copy /usr/bin/true to /dev/shm/soc-{run} and execute it. Cleanup deletes it.
+  control: Execute the same copy from /var/lib/soc-lab/bin, watched with key soc_exec_control.
+  evidence:
+    positive: {data.audit.key: "^soc_exec_shm$", full_log: "soc-{run}"}
+    control: {data.audit.key: "^soc_exec_control$", full_log: "soc-{run}"}
+false_positives:
+  - Some installers and JIT runtimes stage executables in shared memory.
+response:
+  - Collect the binary hash before deletion, identify the parent process and auid, and check outbound connections.
+references: []

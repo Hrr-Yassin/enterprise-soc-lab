@@ -1,0 +1,34 @@
+{
+ "detection": "N03",
+ "cases": [
+  {
+   "name": "positive native capture 582a8b44",
+   "phase": "positive",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:18.291381+0000\",\"flow_id\":1814423081072187,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":49723,\"dest_ip\":\"192.0.2.10\",\"dest_port\":4444,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:SpLndI5sTwwYEajWnfEQaCVzAKc=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900203,\"rev\":1,\"signature\":\"SOC LAB connection attempt to a non-approved domain controller service\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-03\"]}},\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":66,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:18.291381+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":49723,\"dest_port\":4444},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 582a8b44",
+   "phase": "control",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:02:32.935892+0000\",\"flow_id\":724166624991399,\"in_iface\":\"virbr-idlab\",\"event_type\":\"flow\",\"src_ip\":\"192.0.2.20\",\"src_port\":49711,\"dest_ip\":\"192.0.2.10\",\"dest_port\":445,\"ip_v\":4,\"proto\":\"TCP\",\"flow\":{\"pkts_toserver\":3,\"pkts_toclient\":3,\"bytes_toserver\":174,\"bytes_toclient\":174,\"start\":\"2026-11-29T03:01:30.692896+0000\",\"end\":\"2026-11-29T03:01:30.741107+0000\",\"age\":0,\"state\":\"closed\",\"reason\":\"timeout\",\"alerted\":false},\"community_id\":\"1:L6dUGvV+dkJ3C/DJSk0Ucib5l+8=\",\"tcp\":{\"tcp_flags\":\"17\",\"tcp_flags_ts\":\"13\",\"tcp_flags_tc\":\"16\",\"syn\":true,\"fin\":true,\"rst\":true,\"ack\":true,\"state\":\"closed\",\"ts_max_regions\":1,\"tc_max_regions\":1},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:02:45.892813+0000\",\"flow_id\":775032204336563,\"in_iface\":\"virbr-idlab\",\"event_type\":\"flow\",\"src_ip\":\"192.0.2.20\",\"src_port\":49713,\"dest_ip\":\"192.0.2.10\",\"dest_port\":445,\"ip_v\":4,\"proto\":\"TCP\",\"app_proto\":\"smb\",\"flow\":{\"pkts_toserver\":11,\"pkts_toclient\":8,\"bytes_toserver\":1645,\"bytes_toclient\":1762,\"start\":\"2026-11-29T03:01:30.966883+0000\",\"end\":\"2026-11-29T03:01:41.676096+0000\",\"age\":11,\"state\":\"closed\",\"reason\":\"timeout\",\"alerted\":false,\"tx_cnt\":7},\"community_id\":\"1:yioEtHcsgNDg0oe5bIz1/Vvg+40=\",\"tcp\":{\"tcp_flags\":\"1e\",\"tcp_flags_ts\":\"1e\",\"tcp_flags_tc\":\"1a\",\"syn\":true,\"rst\":true,\"psh\":true,\"ack\":true,\"state\":\"closed\",\"ts_max_regions\":1,\"tc_max_regions\":1},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

@@ -30,7 +30,8 @@ def manager_config(source):
     config = source.read_text()
     config = replace_once(config, "<logall_json>no", "<logall_json>yes")
     config = replace_once(config, "<vulnerability-detection>\n    <enabled>yes", "<vulnerability-detection>\n    <enabled>no")
-    config = replace_once(config, "<auth>\n    <disabled>no", "<auth>\n    <disabled>no</disabled>\n    <remote_enrollment>no")
+    config = replace_once(config, "<auth>\n    <disabled>no</disabled>",
+                          "<auth>\n    <disabled>no</disabled>\n    <remote_enrollment>no</remote_enrollment>")
     config = replace_once(config, "<agents_disconnection_time>10m", "<agents_disconnection_time>2m")
     config = replace_once(config, "<agents_disconnection_alert_time>0", "<agents_disconnection_alert_time>30s")
     return config
@@ -87,8 +88,12 @@ def initialize():
                 users.append('  backend_roles: ["admin"]')
         write(staging / "internal_users.yml", "\n".join(users) + "\n", 0o444)
         indexer = (SOURCE / "wazuh_indexer/wazuh.indexer.yml").read_text()
+        # Absolute free-space floors: percentages misbehave on a large disk shared with other projects.
         indexer = replace_once(indexer, "cluster.routing.allocation.disk.threshold_enabled: false",
-                               "cluster.routing.allocation.disk.threshold_enabled: true")
+                               "cluster.routing.allocation.disk.threshold_enabled: true\n"
+                               "cluster.routing.allocation.disk.watermark.low: 10gb\n"
+                               "cluster.routing.allocation.disk.watermark.high: 6gb\n"
+                               "cluster.routing.allocation.disk.watermark.flood_stage: 3gb")
         write(staging / "indexer.yml", indexer + "\n", 0o444)
         dashboard_config = (SOURCE / "wazuh_dashboard/opensearch_dashboards.yml").read_text()
         dashboard_config = replace_once(dashboard_config, "verificationMode: certificate", "verificationMode: full")

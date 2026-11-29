@@ -14,6 +14,9 @@ MANAGER="$PREFIX-manager"
 DASHBOARD="$PREFIX-dashboard"
 RULE_SOURCE="$ROOT/detections/rules.xml"
 DEPLOYED_RULES="$STATE/manager/etc/rules/enterprise_soc.xml"
+# Host-side SOC services and the passive bridge sensor write here; the manager reads both.
+HOST_EVENTS="$ROOT/restricted/host-events"
+SENSOR_LOG="$ROOT/restricted/sensor/log"
 VOLUMES=(indexer indexer-logs api etc logs queue multigroups integrations active-response agentless wodles filebeat-etc filebeat-data dashboard-config dashboard-assets)
 
 # Daemons and rootless port forwarders must not inherit the lifecycle lock.
@@ -50,6 +53,17 @@ mounts() {
   for entry in "$@"; do VOLUME_ARGS+=(-v "$PREFIX-$entry"); done
 }
 
+# Files a container writes into its volumes inherit its SELinux MCS level. A fixed level per
+# service keeps volumes readable after the container is recreated, while still separating the
+# services from each other and from other projects' containers.
+mcs_level() {
+  case "$1" in
+    "$MANAGER") echo "s0:c713,c871" ;;
+    "$INDEXER") echo "s0:c714,c872" ;;
+    "$DASHBOARD") echo "s0:c715,c873" ;;
+  esac
+}
+
 start_service() {
   local name="$1" alias="$2" memory="$3" cpus="$4"
   shift 4
@@ -57,6 +71,7 @@ start_service() {
   if [[ $name == "$MANAGER" ]]; then nofile=524288; fi
   if ! container_exists "$name"; then
     podman create --name "$name" --label "$LABEL=$OWNER" --hostname "$alias" \
+      --security-opt "label=level:$(mcs_level "$name")" \
       --network "$NETWORK:alias=$alias" --memory "$memory" --cpus "$cpus" \
       --ulimit "nofile=$nofile:$nofile" --stop-timeout 45 --http-proxy=false \
       --log-driver k8s-file --log-opt max-size=25mb "$@" >/dev/null
@@ -86,6 +101,7 @@ start() {
   local item
   for item in "${VOLUMES[@]}"; do volume "$item"; done
   [[ -e "$DEPLOYED_RULES" ]] || install -m 0644 "$RULE_SOURCE" "$DEPLOYED_RULES"
+  install -d -m 0750 "$HOST_EVENTS" "$SENSOR_LOG"
   mounts api:/var/ossec/api/configuration etc:/var/ossec/etc logs:/var/ossec/logs \
     queue:/var/ossec/queue multigroups:/var/ossec/var/multigroups integrations:/var/ossec/integrations \
     active-response:/var/ossec/active-response/bin agentless:/var/ossec/agentless \
@@ -96,7 +112,8 @@ start() {
     -v "$pki/wazuh.manager.pem:/etc/ssl/soc-filebeat.pem:ro,z" \
     -v "$pki/wazuh.manager.key:/etc/ssl/soc-filebeat.key:ro,z" \
     -v "$STATE/manager:/wazuh-config-mount:ro,z" \
-    -v "$ROOT/config/manager-entrypoint.sh:/entrypoint-scripts/100-enterprise-soc.sh:ro,z" "$SOC_MANAGER_IMAGE"
+    -v "$ROOT/config/manager-entrypoint.sh:/entrypoint-scripts/100-enterprise-soc.sh:ro,z" \
+    -v "$HOST_EVENTS:/var/log/soc-host:ro,z" -v "$SENSOR_LOG:/var/log/soc-sensor:ro,z" "$SOC_MANAGER_IMAGE"
   [[ ${1:-} == manager ]] && return 0
   mounts "indexer:/var/lib/wazuh-indexer" "indexer-logs:/var/log/wazuh-indexer"
   start_service "$INDEXER" wazuh.indexer 3072m 2 \
@@ -187,10 +204,31 @@ reload_rules() (
   fail "Previous rules restored, but the manager recovery restart failed. Check SOC health."
 )
 
+relabel() {
+  # One-time migration of a service's volumes to its fixed MCS level (rootless, no privileges).
+  local name="$1" level volume mountpoint
+  level=$(mcs_level "$name")
+  shift
+  for volume in "$@"; do
+    mountpoint=$(podman volume inspect --format '{{.Mountpoint}}' "$PREFIX-$volume")
+    podman unshare chcon -R "system_u:object_r:container_file_t:$level" "$mountpoint"
+  done
+}
+
+recreate_manager() {
+  if container_exists "$MANAGER"; then
+    podman stop --ignore "$MANAGER" >/dev/null
+    podman rm "$MANAGER" >/dev/null
+  fi
+  relabel "$MANAGER" api etc logs queue multigroups integrations active-response agentless wodles \
+    filebeat-etc filebeat-data
+  start manager
+}
+
 case "${1:-}" in
   init|certs) exec "$PYTHON" -B "$ROOT/scripts/init_stack.py" "$1" ;;
   health) shift; exec "$PYTHON" -B "$ROOT/scripts/health.py" "$@" ;;
-  start|stop|cleanup|reload-rules)
+  start|stop|cleanup|reload-rules|recreate-manager)
     need "$PODMAN"
     if [[ $(podman info --format '{{.Host.Security.Rootless}}') != true ]]; then
       fail "Run this lab under a rootless Podman account"
@@ -207,6 +245,7 @@ case "${1:-}" in
         (( $# == 1 )) || [[ $# == 2 && $2 == --purge-data ]] || fail "Use cleanup [--purge-data]"
         cleanup "${2:-}" ;;
       reload-rules) reload_rules ;;
+      recreate-manager) recreate_manager ;;
     esac ;;
-  *) printf 'Usage: %s {init|certs|start|health|stop|cleanup|reload-rules}\n' "$0" >&2; exit 2 ;;
+  *) printf 'Usage: %s {init|certs|start|health|stop|cleanup|reload-rules|recreate-manager}\n' "$0" >&2; exit 2 ;;
 esac

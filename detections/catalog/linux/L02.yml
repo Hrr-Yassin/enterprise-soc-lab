@@ -1,0 +1,39 @@
+id: L02
+title: Failed sudo command authorization
+version: 1.1.0
+status: production
+platform: linux
+category: privilege-escalation
+objective: Detect a sudo command that the policy refused for the requesting account.
+telemetry:
+  source: Linux Auditd USER_CMD
+  events: ["USER_CMD with exe /usr/bin/sudo and res=failed"]
+  prerequisites: [auditd running on soc-linux]
+severity: medium
+mitre: [T1548.003]
+rule:
+  id: "100103"
+  level: 8
+  xml: |
+    <rule id="100103" level="8">
+      <if_sid>80700</if_sid>
+      <field name="audit.type" type="pcre2">^USER_CMD$</field>
+      <field name="audit.exe" type="pcre2">^"/usr/bin/sudo"$</field>
+      <field name="audit.res" type="pcre2">^failed$</field>
+      <description>SOC lab: Auditd recorded a failed sudo command authorization</description>
+      <mitre><id>T1548.003</id></mitre>
+      <group>authentication_failed,soc_identity,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:D03
+  positive: soc-probe runs a tagged no-op through sudo without delegation.
+  control: root runs the same tagged no-op through sudo, which succeeds.
+  evidence:
+    positive: {full_log: "soc-d03-{run}-positive|736F632D6430332D{runhex}2D706F736974697665"}
+    control: {full_log: "soc-d03-{run}-control|736F632D6430332D{runhex}2D636F6E74726F6C"}
+false_positives:
+  - Operator typing mistakes or missing delegation after an access review.
+response:
+  - Confirm the account, command and host. Check for a later successful elevation by the same account.
+references: ["https://attack.mitre.org/techniques/T1548/003/"]

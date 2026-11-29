@@ -1,0 +1,64 @@
+{
+ "detection": "APP02",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.4\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.797+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.4\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.799+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.4\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.801+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.4\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.803+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.4\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.804+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.4\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:32.806+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"control\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.5\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:26.445+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"control\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.5\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:26.446+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"failure\",\"decision\":\"deny\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"control\",\"soc_case\":\"APP02\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.5\",\"method\":\"POST\",\"event_time\":\"2026-11-28T21:40:26.448+00:00\",\"action\":\"login\",\"user\":\"lab-analyst\",\"result\":\"success\",\"decision\":\"allow\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

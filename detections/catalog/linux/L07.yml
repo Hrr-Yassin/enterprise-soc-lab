@@ -1,0 +1,36 @@
+id: L07
+title: Local Linux account created
+version: 1.0.0
+status: production
+platform: linux
+category: persistence
+objective: Detect creation of a local account on the Linux endpoint.
+telemetry:
+  source: shadow-utils useradd via rsyslog
+  events: ["useradd 'new user: name=...' decoded by the stock useradd decoder (rule 5902)"]
+  prerequisites: [rsyslog forwards useradd to /var/log/soc-lab/system.log]
+severity: medium
+mitre: [T1136.001]
+rule:
+  id: "100207"
+  level: 8
+  xml: |
+    <rule id="100207" level="8">
+      <if_sid>5902</if_sid>
+      <description>SOC lab: Local Linux account created</description>
+      <mitre><id>T1136.001</id></mitre>
+      <group>adduser,soc_identity,soc_persistence,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:L07
+  positive: useradd creates the system account socnew-{run} with a nologin shell. Cleanup removes it.
+  control: usermod changes the comment of the existing fixture soc-member.
+  evidence:
+    positive: {full_log: "new user: name=socnew-{run}"}
+    control: {full_log: "SOC control {run}|changing comment"}
+false_positives:
+  - Package installs that create service accounts, and approved provisioning.
+response:
+  - Confirm the creator, shell, groups and home directory. Disable the account if no approved request exists.
+references: ["https://attack.mitre.org/techniques/T1136/001/"]

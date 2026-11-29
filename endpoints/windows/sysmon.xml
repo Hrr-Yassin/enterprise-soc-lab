@@ -1,7 +1,96 @@
+<!--
+  Enterprise SOC lab Sysmon policy for LAB-DC01 and the lab workstation (Sysmon 15.22, schema 4.90).
+  Scope: process creation, script-interpreter and suspicious-port network connections, LSASS access
+  with credential-dumping access masks, persistence registry keys, staging-directory file creation,
+  driver loads, remote threads, process tampering and DNS client queries. Image loads, pipes and
+  file deletes are excluded to keep domain controller volume bounded.
+-->
 <Sysmon schemaversion="4.90">
   <HashAlgorithms>SHA256</HashAlgorithms>
+  <CheckRevocation>False</CheckRevocation>
   <EventFiltering>
-    <!-- ProcessCreate is intentionally collected in full inside this dedicated guest. -->
-    <ProcessCreate onmatch="exclude"/>
+    <RuleGroup name="process" groupRelation="or">
+      <ProcessCreate onmatch="exclude">
+        <!-- Agent telemetry helpers and the Sysmon service itself. -->
+        <Image condition="begin with">C:\Program Files (x86)\ossec-agent\</Image>
+        <Image condition="end with">\Sysmon64.exe</Image>
+        <Rule groupRelation="and">
+          <Image condition="is">C:\Windows\System32\conhost.exe</Image>
+          <ParentImage condition="begin with">C:\Program Files (x86)\ossec-agent\</ParentImage>
+        </Rule>
+        <Image condition="begin with">C:\ProgramData\Microsoft\Windows Defender\Platform\</Image>
+      </ProcessCreate>
+    </RuleGroup>
+    <RuleGroup name="network" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">\powershell.exe</Image>
+        <Image condition="end with">\pwsh.exe</Image>
+        <Image condition="end with">\certutil.exe</Image>
+        <Image condition="end with">\bitsadmin.exe</Image>
+        <Image condition="end with">\mshta.exe</Image>
+        <Image condition="end with">\rundll32.exe</Image>
+        <Image condition="end with">\regsvr32.exe</Image>
+        <Image condition="end with">\wscript.exe</Image>
+        <Image condition="end with">\cscript.exe</Image>
+        <Image condition="begin with">C:\Users\</Image>
+        <Image condition="begin with">C:\ProgramData\SocLab\</Image>
+        <DestinationPort condition="is any">22;23;3389;4444;5900;5985;5986;8080</DestinationPort>
+      </NetworkConnect>
+    </RuleGroup>
+    <RuleGroup name="driver" groupRelation="or">
+      <DriverLoad onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="thread" groupRelation="or">
+      <CreateRemoteThread onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="lsass" groupRelation="and">
+      <ProcessAccess onmatch="include">
+        <TargetImage condition="is">C:\Windows\system32\lsass.exe</TargetImage>
+        <GrantedAccess condition="is any">0x1010;0x1410;0x1438;0x143a;0x1fffff</GrantedAccess>
+      </ProcessAccess>
+    </RuleGroup>
+    <RuleGroup name="files" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename condition="begin with">C:\Users\Public\</TargetFilename>
+        <TargetFilename condition="contains">\Start Menu\Programs\Startup\</TargetFilename>
+        <TargetFilename condition="begin with">C:\Windows\Temp\</TargetFilename>
+        <TargetFilename condition="end with">.ps1</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    <RuleGroup name="files-noise" groupRelation="or">
+      <FileCreate onmatch="exclude">
+        <!-- PowerShell writes and deletes an execution-policy probe on every start. -->
+        <TargetFilename condition="contains">__PSScriptPolicyTest_</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    <RuleGroup name="registry" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject condition="contains">\CurrentVersion\Run\</TargetObject>
+        <TargetObject condition="contains">\CurrentVersion\RunOnce\</TargetObject>
+        <TargetObject condition="contains">\Windows NT\CurrentVersion\Winlogon\</TargetObject>
+        <TargetObject condition="contains">\Image File Execution Options\</TargetObject>
+        <TargetObject condition="end with">\ImagePath</TargetObject>
+        <!-- Lab-owned key used as the persistence control. -->
+        <TargetObject condition="begin with">HKLM\SOFTWARE\SocLab\</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+    <RuleGroup name="tamper" groupRelation="or">
+      <ProcessTampering onmatch="exclude"/>
+    </RuleGroup>
+    <RuleGroup name="dns" groupRelation="or">
+      <DnsQuery onmatch="exclude">
+        <QueryName condition="contains">._msdcs.</QueryName>
+        <QueryName condition="begin with">_ldap._tcp.</QueryName>
+        <QueryName condition="begin with">_kerberos.</QueryName>
+        <QueryName condition="is">wpad</QueryName>
+        <QueryName condition="end with">.in-addr.arpa</QueryName>
+      </DnsQuery>
+    </RuleGroup>
+    <!-- Events not listed above use Sysmon's default of no collection. -->
+    <ImageLoad onmatch="include"/>
+    <PipeEvent onmatch="include"/>
+    <FileDelete onmatch="include"/>
+    <FileDeleteDetected onmatch="include"/>
+    <ProcessTerminate onmatch="include"/>
   </EventFiltering>
 </Sysmon>

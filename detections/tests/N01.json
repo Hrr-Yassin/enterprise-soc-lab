@@ -1,0 +1,89 @@
+{
+ "detection": "N01",
+ "cases": [
+  {
+   "name": "positive native capture 582a8b44",
+   "phase": "positive",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:04.170299+0000\",\"flow_id\":168482511314403,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":51541,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:F1wHX1l3rUo+J22m/J09JryJFWc=\",\"tx_id\":0,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900201,\"rev\":1,\"signature\":\"SOC LAB DNS query for a disallowed lab namespace\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-01\"]}},\"dns\":{\"version\":3,\"type\":\"request\",\"tx_id\":0,\"id\":46301,\"flags\":\"100\",\"rd\":true,\"opcode\":0,\"rcode\":\"NOERROR\",\"queries\":[{\"rrname\":\"582a8b44.unapproved.soc.test\",\"rrtype\":\"AAAA\"}]},\"app_proto\":\"dns\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":88,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:04.170299+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":51541,\"dest_port\":53},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:04.169624+0000\",\"flow_id\":165581817840322,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":62629,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CmMIexNPYLm31DRoOVQDvEdtdbQ=\",\"tx_id\":0,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900201,\"rev\":1,\"signature\":\"SOC LAB DNS query for a disallowed lab namespace\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-01\"]}},\"dns\":{\"version\":3,\"type\":\"request\",\"tx_id\":0,\"id\":26477,\"flags\":\"100\",\"rd\":true,\"opcode\":0,\"rcode\":\"NOERROR\",\"queries\":[{\"rrname\":\"582a8b44.unapproved.soc.test\",\"rrtype\":\"A\"}]},\"app_proto\":\"dns\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":88,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:04.169624+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":62629,\"dest_port\":53},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:05.173949+0000\",\"flow_id\":165581817840322,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":62629,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CmMIexNPYLm31DRoOVQDvEdtdbQ=\",\"tx_id\":1,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900201,\"rev\":1,\"signature\":\"SOC LAB DNS query for a disallowed lab namespace\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-01\"]}},\"dns\":{\"version\":3,\"type\":\"request\",\"tx_id\":1,\"id\":26477,\"flags\":\"100\",\"rd\":true,\"opcode\":0,\"rcode\":\"NOERROR\",\"queries\":[{\"rrname\":\"582a8b44.unapproved.soc.test\",\"rrtype\":\"A\"}]},\"app_proto\":\"dns\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":2,\"pkts_toclient\":0,\"bytes_toserver\":176,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:04.169624+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":62629,\"dest_port\":53},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:05.174101+0000\",\"flow_id\":168482511314403,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":51541,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:F1wHX1l3rUo+J22m/J09JryJFWc=\",\"tx_id\":1,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900201,\"rev\":1,\"signature\":\"SOC LAB DNS query for a disallowed lab namespace\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-01\"]}},\"dns\":{\"version\":3,\"type\":\"request\",\"tx_id\":1,\"id\":46301,\"flags\":\"100\",\"rd\":true,\"opcode\":0,\"rcode\":\"NOERROR\",\"queries\":[{\"rrname\":\"582a8b44.unapproved.soc.test\",\"rrtype\":\"AAAA\"}]},\"app_proto\":\"dns\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":2,\"pkts_toclient\":0,\"bytes_toserver\":176,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:04.170299+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":51541,\"dest_port\":53},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:07.189140+0000\",\"flow_id\":168482511314403,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":51541,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:F1wHX1l3rUo+J22m/J09JryJFWc=\",\"tx_id\":2,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900201,\"rev\":1,\"signature\":\"SOC LAB DNS query for a disallowed lab namespace\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-01\"]}},\"dns\":{\"version\":3,\"type\":\"request\",\"tx_id\":2,\"id\":46301,\"flags\":\"100\",\"rd\":true,\"opcode\":0,\"rcode\":\"NOERROR\",\"queries\":[{\"rrname\":\"582a8b44.unapproved.soc.test\",\"rrtype\":\"AAAA\"}]},\"app_proto\":\"dns\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":3,\"pkts_toclient\":0,\"bytes_toserver\":264,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:04.170299+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":51541,\"dest_port\":53},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:07.188986+0000\",\"flow_id\":165581817840322,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":62629,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CmMIexNPYLm31DRoOVQDvEdtdbQ=\",\"tx_id\":2,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900201,\"rev\":1,\"signature\":\"SOC LAB DNS query for a disallowed lab namespace\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-01\"]}},\"dns\":{\"version\":3,\"type\":\"request\",\"tx_id\":2,\"id\":26477,\"flags\":\"100\",\"rd\":true,\"opcode\":0,\"rcode\":\"NOERROR\",\"queries\":[{\"rrname\":\"582a8b44.unapproved.soc.test\",\"rrtype\":\"A\"}]},\"app_proto\":\"dns\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":3,\"pkts_toclient\":0,\"bytes_toserver\":264,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:04.169624+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":62629,\"dest_port\":53},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 582a8b44",
+   "phase": "control",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:16.573456+0000\",\"flow_id\":1337076056972429,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":61219,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:zUKRL4dThhM+FEjzbHsYioGkvfA=\",\"dns\":{\"version\":2,\"type\":\"query\",\"id\":53058,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"A\",\"tx_id\":0,\"opcode\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:17.590864+0000\",\"flow_id\":1337076056972429,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":61219,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:zUKRL4dThhM+FEjzbHsYioGkvfA=\",\"dns\":{\"version\":2,\"type\":\"query\",\"id\":53058,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"A\",\"tx_id\":1,\"opcode\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:16.575592+0000\",\"flow_id\":1346250957323556,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":53848,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CtBpHvl5PVBtn+RMyX/qx7H/i2k=\",\"dns\":{\"version\":2,\"type\":\"query\",\"id\":16989,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"AAAA\",\"tx_id\":0,\"opcode\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:17.591375+0000\",\"flow_id\":1346250957323556,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":53848,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CtBpHvl5PVBtn+RMyX/qx7H/i2k=\",\"dns\":{\"version\":2,\"type\":\"query\",\"id\":16989,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"AAAA\",\"tx_id\":1,\"opcode\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:19.592174+0000\",\"flow_id\":1337076056972429,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":61219,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:zUKRL4dThhM+FEjzbHsYioGkvfA=\",\"dns\":{\"version\":2,\"type\":\"query\",\"id\":53058,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"A\",\"tx_id\":2,\"opcode\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:19.608032+0000\",\"flow_id\":1346250957323556,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":53848,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CtBpHvl5PVBtn+RMyX/qx7H/i2k=\",\"dns\":{\"version\":2,\"type\":\"query\",\"id\":16989,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"AAAA\",\"tx_id\":2,\"opcode\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:25.746729+0000\",\"flow_id\":1337076056972429,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":61219,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:zUKRL4dThhM+FEjzbHsYioGkvfA=\",\"dns\":{\"version\":2,\"type\":\"answer\",\"id\":53058,\"flags\":\"8182\",\"qr\":true,\"rd\":true,\"ra\":true,\"opcode\":0,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"A\",\"rcode\":\"SERVFAIL\"},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:25.746820+0000\",\"flow_id\":1346250957323556,\"in_iface\":\"virbr-idlab\",\"event_type\":\"dns\",\"src_ip\":\"192.0.2.20\",\"src_port\":53848,\"dest_ip\":\"192.0.2.10\",\"dest_port\":53,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:CtBpHvl5PVBtn+RMyX/qx7H/i2k=\",\"dns\":{\"version\":2,\"type\":\"answer\",\"id\":16989,\"flags\":\"8182\",\"qr\":true,\"rd\":true,\"ra\":true,\"opcode\":0,\"rrname\":\"582a8b44.approved.soc.test\",\"rrtype\":\"AAAA\",\"rcode\":\"SERVFAIL\"},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

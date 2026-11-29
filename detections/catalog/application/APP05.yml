@@ -1,0 +1,40 @@
+id: APP05
+title: Administrative role assignment attempted by a non-administrator
+version: 1.0.0
+status: production
+platform: application
+category: privilege-escalation
+objective: Detect a non-administrative caller attempting to grant the admin role inside the application.
+telemetry:
+  source: Lab inventory application JSON authorization log
+  events: ["app.action=role_change with app.requested_role=admin and a non-admin app.actor_role"]
+  prerequisites: [The application logs actor and requested roles for every role change]
+severity: high
+mitre: [T1098]
+rule:
+  id: "100405"
+  level: 10
+  xml: |
+    <rule id="100405" level="10">
+      <decoded_as>json</decoded_as>
+      <field name="app.service">^soc-inventory$</field>
+      <field name="app.action">^role_change$</field>
+      <field name="app.requested_role">^admin$</field>
+      <field name="app.actor_role" negate="yes">^admin$</field>
+      <description>SOC lab: Non-administrator attempted to grant the admin role</description>
+      <mitre><id>T1098</id></mitre>
+      <group>soc_application,soc_privilege,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:APP05
+  positive: A caller with role user requests admin for lab-{run}.
+  control: A caller with role admin grants editor to lab-{run}.
+  evidence:
+    positive: {data.soc_run: "^{run}$", data.soc_phase: "^positive$", data.app.action: "^role_change$"}
+    control: {data.soc_run: "^{run}$", data.soc_phase: "^control$", data.app.action: "^role_change$"}
+false_positives:
+  - Misconfigured administrative tooling that runs with an unprivileged service role.
+response:
+  - Identify the session behind the request, check for other privilege changes and revoke the session if needed.
+references: ["https://attack.mitre.org/techniques/T1098/"]

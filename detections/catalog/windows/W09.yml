@@ -1,0 +1,43 @@
+id: W09
+title: Repeated logon failures for one Windows account
+version: 1.0.0
+status: production
+platform: windows
+category: credential-access
+objective: Detect eight or more failed logons for the same target account within two minutes.
+telemetry:
+  source: Windows Security 4625 (Logon failure auditing)
+  events: ["4625 with the same targetUserName"]
+  prerequisites: [Logon failure auditing]
+severity: high
+mitre: [T1110.001]
+rule:
+  id: "100509"
+  level: 10
+  xml: |
+    <rule id="100519" level="5">
+      <if_sid>60122,60105</if_sid>
+      <field name="win.system.eventID">^4625$</field>
+      <description>SOC lab: Logon failure for $(win.eventdata.targetUserName)</description>
+      <group>authentication_failed,soc_identity,</group>
+    </rule>
+    <rule id="100509" level="10" frequency="8" timeframe="120">
+      <if_matched_sid>100519</if_matched_sid>
+      <same_field>win.eventdata.targetUserName</same_field>
+      <description>SOC lab: Repeated logon failures for $(win.eventdata.targetUserName) on $(win.system.computer)</description>
+      <mitre><id>T1110.001</id></mitre>
+      <group>authentication_failures,soc_identity,</group>
+    </rule>
+validation:
+  method: native
+  exercise: workstation:W09
+  positive: Eight failed local logons for socbad-{run}.
+  control: Three failed local logons for socctl-{run}.
+  evidence:
+    positive: {data.win.system.eventID: "^4625$", data.win.eventdata.targetUserName: "^socbad-{run}$"}
+    control: {data.win.system.eventID: "^4625$", data.win.eventdata.targetUserName: "^socctl-{run}$"}
+false_positives:
+  - Mapped drives or services retrying a changed password.
+response:
+  - Find the logon type and source, check for a subsequent success and lock or reset the account if attacked.
+references: ["https://attack.mitre.org/techniques/T1110/001/"]

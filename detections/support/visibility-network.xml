@@ -1,0 +1,53 @@
+<!-- Informational network metadata from the passive bridge sensor. Loaded after threat-intel.xml so
+     intelligence matches take precedence. Agent-channel and administrative WinRM flows are excluded. -->
+<rule id="100720" level="3">
+  <if_sid>86603</if_sid>
+  <field name="soc_sensor">^idlab-bridge$</field>
+  <field name="dns.type">^query$</field>
+  <description>SOC network: $(src_ip) asked $(dest_ip) for $(dns.rrname) ($(dns.rrtype))</description>
+  <options>no_full_log</options>
+  <group>suricata,soc_network,soc_visibility,soc_dns,</group>
+</rule>
+<rule id="100721" level="3">
+  <if_sid>86602</if_sid>
+  <field name="soc_sensor">^idlab-bridge$</field>
+  <field name="src_ip" negate="yes">^192\.168\.221\.1$</field>
+  <description>SOC network: HTTP $(http.http_method) $(http.hostname)$(http.url) from $(src_ip)</description>
+  <options>no_full_log</options>
+  <group>suricata,soc_network,soc_visibility,soc_http,</group>
+</rule>
+<rule id="100722" level="3">
+  <if_sid>86600</if_sid>
+  <field name="soc_sensor">^idlab-bridge$</field>
+  <field name="event_type">^flow$</field>
+  <field name="dest_port" negate="yes">^1514$</field>
+  <field name="src_ip" negate="yes">^192\.168\.221\.1$</field>
+  <description>SOC network: $(proto) flow $(src_ip) to $(dest_ip):$(dest_port) ($(app_proto))</description>
+  <options>no_full_log</options>
+  <group>suricata,soc_network,soc_visibility,soc_flow,</group>
+</rule>
+<rule id="100723" level="3">
+  <if_sid>86600</if_sid>
+  <field name="soc_sensor">^idlab-bridge$</field>
+  <field name="event_type">^smb$</field>
+  <field name="smb.command">TREE_CONNECT</field>
+  <description>SOC network: SMB tree connect from $(src_ip): $(smb.share)$(smb.named_pipe) $(smb.status)</description>
+  <options>no_full_log</options>
+  <group>suricata,soc_network,soc_visibility,soc_smb,</group>
+</rule>
+<rule id="100724" level="3">
+  <if_sid>86600</if_sid>
+  <field name="soc_sensor">^idlab-bridge$</field>
+  <field name="event_type">^krb5$</field>
+  <description>SOC network: Kerberos $(krb5.msg_type) from $(src_ip) for $(krb5.sname)</description>
+  <options>no_full_log</options>
+  <group>suricata,soc_network,soc_visibility,soc_kerberos,</group>
+</rule>
+<rule id="100725" level="3">
+  <if_sid>86600</if_sid>
+  <field name="soc_sensor">^idlab-bridge$</field>
+  <field name="event_type">^stats$</field>
+  <description>SOC network: sensor captured $(stats.capture.kernel_packets) packets, $(stats.capture.kernel_drops) dropped</description>
+  <options>no_full_log</options>
+  <group>suricata,soc_network,soc_visibility,soc_sensor_health,</group>
+</rule>

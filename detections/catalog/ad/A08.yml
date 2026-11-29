@@ -1,0 +1,38 @@
+id: A08
+title: Password spraying across domain accounts
+version: 1.0.0
+status: production
+platform: ad
+category: credential-access
+objective: Detect failed logons for five or more distinct accounts from the same source within two minutes.
+telemetry:
+  source: Windows Security 4625 on the domain controller
+  events: ["4625 from one ipAddress with distinct targetUserName values"]
+  prerequisites: [Logon failure auditing on DCs]
+severity: high
+mitre: [T1110.003]
+rule:
+  id: "100608"
+  level: 11
+  xml: |
+    <rule id="100608" level="11" frequency="5" timeframe="120">
+      <if_matched_sid>100519</if_matched_sid>
+      <same_field>win.eventdata.ipAddress</same_field>
+      <different_field>win.eventdata.targetUserName</different_field>
+      <description>SOC lab: Logon failures for several accounts from $(win.eventdata.ipAddress)</description>
+      <mitre><id>T1110.003</id></mitre>
+      <group>authentication_failures,soc_identity,soc_ad,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:A08
+  positive: One wrong password each for socval-spray1 to socval-spray6.
+  control: One wrong password each for socval-spray7 and socval-spray8.
+  evidence:
+    positive: {data.win.system.eventID: "^4625$", data.win.eventdata.targetUserName: "^socval-spray[1-6]$"}
+    control: {data.win.system.eventID: "^4625$", data.win.eventdata.targetUserName: "^socval-spray[78]$"}
+false_positives:
+  - A misconfigured shared host retrying stale credentials for several users.
+response:
+  - Identify the source, check for any success from it and block it. Review lockouts and reset targeted accounts if needed.
+references: ["https://attack.mitre.org/techniques/T1110/003/"]

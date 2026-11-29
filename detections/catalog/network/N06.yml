@@ -1,0 +1,40 @@
+id: N06
+title: Administrative share connection from a workstation to the domain controller
+version: 1.0.0
+status: production
+platform: network
+category: lateral-movement
+objective: Detect an SMB tree connect to ADMIN$ or a drive share on the DC from a workstation.
+telemetry:
+  source: Passive Suricata 8.0.8 sensor on virbr-idlab, EVE JSON read by the manager
+  events: ["Suricata smb alert 9900206 with soc_sensor idlab-bridge"]
+  prerequisites: [Bridge sensor running (scripts/host/privileged-setup.sh), manager reads /var/log/soc-sensor/eve.json]
+severity: high
+mitre: [T1021.002]
+rule:
+  id: "100706"
+  level: 10
+  xml: |
+    <rule id="100706" level="10">
+      <if_sid>86601</if_sid>
+      <field name="alert.signature_id">^9900206$</field>
+      <field name="soc_sensor">^idlab-bridge$</field>
+      <description>SOC network: $(alert.signature) from $(src_ip) to $(dest_ip):$(dest_port)</description>
+      <mitre><id>T1021.002</id></mitre>
+      <group>suricata,soc_network,</group>
+    </rule>
+validation:
+  method: native-sensor
+  exercise: workstation:NETWS
+  observer: sensor
+  positive: "LAB-WS01 opens \\\\\\\\LAB-DC01\\\\ADMIN$."
+  control: "LAB-WS01 browses the SYSVOL share; the observable SMB activity is the benign IPC$ tree connect."
+  evidence:
+    positive: {data.alert.signature_id: "^9900206$", data.src_ip: "^192\\.168\\.221\\.20$"}
+    control: {data.event_type: "^smb$", data.src_ip: "^192\\.168\\.221\\.20$", data.smb.named_pipe: "(?i)IPC\\$"}
+  offline_test: scripts/sensor_test.py replays the same signature in a private network namespace
+false_positives:
+  - Administrators using administrative shares from a workstation instead of a jump host.
+response:
+  - Correlate with 4624 and 5140 on the DC, identify the account and review files written.
+references: []

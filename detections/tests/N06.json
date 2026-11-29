@@ -1,0 +1,29 @@
+{
+ "detection": "N06",
+ "cases": [
+  {
+   "name": "positive native capture 582a8b44",
+   "phase": "positive",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:21.191812+0000\",\"flow_id\":458403229302490,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":49726,\"dest_ip\":\"192.0.2.10\",\"dest_port\":445,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:yl5xjyNgBGeLadyFL0xLuuJW1VI=\",\"tx_id\":4,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900206,\"rev\":1,\"signature\":\"SOC LAB administrative share connection from a workstation to the domain controller\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-06\"]}},\"smb\":{\"id\":5,\"dialect\":\"3.11\",\"command\":\"SMB2_COMMAND_TREE_CONNECT\",\"status\":\"STATUS_ACCESS_DENIED\",\"status_code\":\"0xc0000022\",\"session_id\":30786392686629,\"tree_id\":0,\"share\":\"\\\\\\\\192.0.2.10\\\\ADMIN$\",\"share_type\":\"UNKNOWN\"},\"app_proto\":\"smb\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":8,\"pkts_toclient\":6,\"bytes_toserver\":1415,\"bytes_toclient\":1502,\"start\":\"2026-11-29T03:03:21.172266+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":49726,\"dest_port\":445},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 582a8b44",
+   "phase": "control",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:31.026964+0000\",\"flow_id\":775032204336563,\"in_iface\":\"virbr-idlab\",\"event_type\":\"smb\",\"src_ip\":\"192.0.2.20\",\"src_port\":49713,\"dest_ip\":\"192.0.2.10\",\"dest_port\":445,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:yioEtHcsgNDg0oe5bIz1/Vvg+40=\",\"tx_id\":4,\"smb\":{\"id\":5,\"dialect\":\"3.11\",\"command\":\"SMB2_COMMAND_TREE_CONNECT\",\"status\":\"STATUS_SUCCESS\",\"status_code\":\"0x0\",\"session_id\":30786392686617,\"tree_id\":1,\"named_pipe\":\"\\\\\\\\192.0.2.10\\\\IPC$\",\"share_type\":\"PIPE\"},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

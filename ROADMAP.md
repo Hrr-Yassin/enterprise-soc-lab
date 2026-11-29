@@ -1,14 +1,12 @@
 # Implementation roadmap
 
-The current lab uses the single-host deployment in [ADR 001](docs/adr-001-deployment.md). The original design is retained in the Phase 0 commit `7f82d20`.
+The upgrade uses the single-host design in [ADR 001](docs/adr-001-deployment.md). The original Phase 0 design is retained at `7f82d20`.
 
-| Milestone | Evidence to date | Remaining acceptance |
+| Milestone | Evidence | Remaining acceptance |
 | --- | --- | --- |
-| Wazuh and Linux deployment | Verified host TLS, running project services and the isolated active guest. Routine startup reused the running stack. Resource samples cover run 9007ca4b. | A clean-room installation and full-stack shutdown drill remain future exercises. |
-| Detection engineering | Run 9007ca4b verified ten indexed positives and received controls with zero target matches. All six native Logtest records passed. | Expand the control and false-positive corpus for broader workloads. |
-| Windows and Sysmon | Two Windows-shaped fixtures passed through the Linux agent and were indexed. The native collection and Sysmon policy files are in the repository. | Obtain a dedicated authorized Windows VM and validate native events and controls. |
-| Incident response | Three simulated investigations preserve the baseline and cite manager and index evidence from the accepted run. Markdown and PDF versions are available. | Extend investigations when native Windows evidence is available. |
-| Analyst dashboard | Visible Chromium rendered the live dashboards and an active Linux endpoint. Reviewed screenshots of Operations and the Agents table are retained with the project. | Repeat dashboard verification after major source or dependency changes. |
-| Portfolio | Deployment instructions, curated runtime evidence, resource measurements, reports and demonstration material are ready for review. | Publish to the remote repository after approval. |
+| P0 native endpoints and sensor | Linux, Windows, Sysmon, AD, and passive bridge evidence from the existing guests. | Confirm present-day agent connectivity and EVE intake once host access is restored. |
+| P1 detections and response | 41 retained accepted detections, 39 replay corpora, Linux containment and rollback, operational KPIs. | Finish the public CI replay gate. Validate the revised approval path live and measure sustained telemetry with exact sequence accounting. |
+| P2 intelligence and hunting | Retained IOC match and expiry exercises, 10 indexed hunts, 26 evidence-backed ATT&CK entries. | Recheck live TI matching and scheduled ingest against the release rules, then corroborate outstanding hunt hypotheses. |
+| P3 operations and recovery | Retained RBAC, isolated restore, alert retention policy, monitor outage evidence, and reviewed dashboards. | Verify scheduler execution, remaining UI roles and capture views, full-interval retention, and clean deployment. |
 
-See the [handoff](HANDOFF.md) for the current blockers and next actions.
+[Consolidated acceptance](PROGRESS.md) · [Handoff](HANDOFF.md)

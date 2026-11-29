@@ -1,0 +1,29 @@
+{
+ "detection": "W02",
+ "cases": [
+  {
+   "name": "positive minimized native Windows EventChannel capture c3685562",
+   "phase": "positive",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/><EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:01.0000000Z'/><EventRecordID>1</EventRecordID><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>lab-endpoint.example.test</Computer></System><EventData><Data Name='Image'>C:\\\\Users\\\\Public\\\\soc-validation.exe</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  },
+  {
+   "name": "control minimized native Windows EventChannel capture c3685562",
+   "phase": "control",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/><EventID>1</EventID><Version>5</Version><Level>4</Level><Task>1</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:02.0000000Z'/><EventRecordID>2</EventRecordID><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>lab-endpoint.example.test</Computer></System><EventData><Data Name='Image'>C:\\\\Program Files\\\\Lab\\\\soc-validation.exe</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  }
+ ]
+}

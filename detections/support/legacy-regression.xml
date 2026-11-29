@@ -1,0 +1,33 @@
+<!-- Regression rules from the first acceptance baseline. Fixture rules validate event shapes only;
+     native Windows coverage is W01 and W02. Loopback sensor rules back the original D07 and D08. -->
+<rule id="100102" level="11">
+  <decoded_as>json</decoded_as>
+  <field name="soc_fixture">^windows-eventchannel-v1$</field>
+  <field name="win.system.channel">^Security$</field>
+  <field name="win.system.eventID">^4732$</field>
+  <field name="win.eventdata.targetSid">^S-1-5-32-544$</field>
+  <description>SOC lab fixture: A member was added to local Administrators</description>
+  <mitre><id>T1098.007</id></mitre>
+  <group>group_changed,soc_identity,soc_fixture,</group>
+</rule>
+<rule id="100106" level="8">
+  <decoded_as>json</decoded_as>
+  <field name="soc_fixture">^windows-eventchannel-v1$</field>
+  <field name="win.system.channel">^Microsoft-Windows-Sysmon/Operational$</field>
+  <field name="win.system.eventID">^1$</field>
+  <field name="win.eventdata.image" type="pcre2">(?i)^[a-z]:\\Users\\Public\\[^\\]+\.exe$</field>
+  <description>SOC lab fixture: A Windows process started from the Public profile</description>
+  <group>sysmon_event1,soc_integrity,soc_fixture,</group>
+</rule>
+<rule id="100107" level="7">
+  <if_sid>86601</if_sid>
+  <field name="alert.signature_id">^9900101$</field>
+  <description>SOC lab: DNS query matched the disallowed lab namespace</description>
+  <group>suricata,soc_network,soc_dns,soc_loopback,</group>
+</rule>
+<rule id="100108" level="8">
+  <if_sid>86601</if_sid>
+  <field name="alert.signature_id">^9900102$</field>
+  <description>SOC lab: Sensor observed traffic to a restricted UDP port</description>
+  <group>suricata,soc_network,soc_policy,soc_loopback,</group>
+</rule>

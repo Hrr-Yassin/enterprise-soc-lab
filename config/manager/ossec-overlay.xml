@@ -1,0 +1,22 @@
+<!-- Enterprise SOC lab additions, appended to the pinned Wazuh manager template by
+     scripts/manager_config.py. Paths are container mounts created by scripts/soc.sh. -->
+<ossec_config>
+  <!-- Passive identity-lab bridge sensor (scripts/host/privileged-setup.sh). -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/soc-sensor/eve.json</location>
+    <label key="soc_sensor">idlab-bridge</label>
+  </localfile>
+  <!-- Host-side SOC services: health monitor, threat intelligence, case management, response audit. -->
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/soc-host/*.jsonl</location>
+  </localfile>
+  <!-- @LISTS@ -->
+  <!-- Local, offline enrichment of threat-intelligence matches (config/manager/integrations). -->
+  <integration>
+    <name>custom-soc-ti</name>
+    <group>soc_ti_match</group>
+    <alert_format>json</alert_format>
+  </integration>
+</ossec_config>

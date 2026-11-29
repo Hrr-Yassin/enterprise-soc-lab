@@ -1,0 +1,34 @@
+{
+ "detection": "A07",
+ "cases": [
+  {
+   "name": "positive minimized native Windows EventChannel capture c3685562",
+   "phase": "positive",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>5136</EventID><Version>0</Version><Level>0</Level><Task>14081</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:01.0000000Z'/><EventRecordID>1</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='SubjectUserName'>lab-principal-1</Data><Data Name='ObjectDN'>CN=Lab Object,OU=SOC-Validation,DC=example,DC=test</Data><Data Name='ObjectClass'>organizationalUnit</Data><Data Name='AttributeLDAPDisplayName'>nTSecurityDescriptor</Data><Data Name='OperationType'>%%14675</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    },
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>5136</EventID><Version>0</Version><Level>0</Level><Task>14081</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:02.0000000Z'/><EventRecordID>2</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='SubjectUserName'>lab-principal-1</Data><Data Name='ObjectDN'>CN=Lab Object,OU=SOC-Validation,DC=example,DC=test</Data><Data Name='ObjectClass'>organizationalUnit</Data><Data Name='AttributeLDAPDisplayName'>nTSecurityDescriptor</Data><Data Name='OperationType'>%%14674</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  },
+  {
+   "name": "control minimized native Windows EventChannel capture c3685562",
+   "phase": "control",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>5136</EventID><Version>0</Version><Level>0</Level><Task>14081</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:03.0000000Z'/><EventRecordID>3</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='SubjectUserName'>lab-principal-1</Data><Data Name='ObjectDN'>CN=Lab Object,OU=SOC-Validation,DC=example,DC=test</Data><Data Name='ObjectClass'>organizationalUnit</Data><Data Name='AttributeLDAPDisplayName'>description</Data><Data Name='OperationType'>%%14674</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "detection": "L07",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "Nov 28 21:40:32 soc-linux useradd[1098]: new user: name=socnew-098532da, UID=993, GID=992, home=/home/socnew-098532da, shell=/usr/sbin/nologin, from=none",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "type=USER_CHAUTHTOK msg=audit(1795902026.348:289): pid=1036 uid=0 auid=1000 ses=17 subj=unconfined msg='op=changing comment id=994 exe=\"/usr/sbin/usermod\" hostname=? addr=? terminal=? res=success'\u001dUID=\"root\" AUID=\"soc\" ID=\"soc-member\"",
+     "location": "/var/log/audit/audit.log",
+     "log_format": "audit"
+    }
+   ]
+  }
+ ]
+}
