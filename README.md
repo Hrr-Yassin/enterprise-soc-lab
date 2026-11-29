@@ -64,7 +64,7 @@ For a running lab, follow the deployment guide and reuse the existing Windows gu
 
 ## Limits
 
-One host and one indexer are single points of failure. Manager restart delivery fell short by four events and the 800 EPS stage showed loss at the measurement cutoff. Complete clean-room deployment and sustained load remain open. Fresh endpoint, scheduler, and UI checks after this continuation require access to the lab host. [Acceptance record](PROGRESS.md)
+One host and one indexer are single points of failure. Manager restart delivery fell short by four events and the 800 EPS stage showed loss at the measurement cutoff. Complete clean-room deployment and sustained load remain open. The host journal shows recent successful ingestion, agent, and scheduler checks. Direct guest and TLS verification, additional dashboard captures, and full isolated replay require access to their runtime. [Acceptance record](PROGRESS.md)
 
 The repository includes the verified Linux response path. Windows account response and full-interval automatic retention still need acceptance. Bridge capture covers the identity segment and observes encrypted protocols through metadata. [Incident scope](docs/incident-response.md) · [Network scope](docs/network-sensor.md)
 

@@ -136,3 +136,16 @@ Normal startup reuses deployed rules. Use `reload-rules` when updating a rule on
 ~~~
 
 Use the [resume steps](#resume-an-existing-lab) for the next start. For decommissioning, `soc.sh cleanup` removes project containers and the internal network. Named volumes remain available after this command. The separate `--purge-data` flag deletes those volumes and should follow evidence export. The guest disk, PKI and raw results live in `restricted/` and `local-results/` and need deliberate private archival or removal.
+
+## Operational upgrade
+
+Use the native Windows guide for the already provisioned Windows guests and the network sensor guide for the existing isolated bridge. The Linux guest remains separate. Check named agents and recent telemetry before importing or refreshing dashboards. [Windows and AD](windows-ad-integration.md) · [Bridge sensor](network-sensor.md)
+
+From the project virtual environment, use these commands to inspect the scheduled jobs and import the upgrade dashboards through visible Chromium.
+
+```sh
+./scripts/timers.sh status
+python -B scripts/soc_dashboards.py import --headed
+```
+
+The lab owner configures the four user timers with the project's Python environment. Probe success in the journal as well as timer registration. The retention policy targets Wazuh alert indices. Backup restore checks use isolated storage. [Recovery and retention evidence](../PROGRESS.md)
