@@ -1,0 +1,39 @@
+id: L06
+title: Cron persistence file written
+version: 1.0.0
+status: production
+platform: linux
+category: persistence
+objective: Detect a successful write to the system cron directories or crontab.
+telemetry:
+  source: Linux Auditd SYSCALL and PATH records
+  events: ["SYSCALL success=yes with key soc_cron_change"]
+  prerequisites: [audit watches on /etc/cron.d, /etc/crontab and /var/spool/cron with key soc_cron_change]
+severity: high
+mitre: [T1053.003]
+rule:
+  id: "100206"
+  level: 10
+  xml: |
+    <rule id="100206" level="10">
+      <if_sid>80700,92600</if_sid>
+      <field name="audit.type" type="pcre2">^SYSCALL$</field>
+      <field name="audit.key" type="pcre2">^soc_cron_change$</field>
+      <field name="audit.success" type="pcre2">^yes$</field>
+      <description>SOC lab: A system cron definition was written by $(audit.exe)</description>
+      <mitre><id>T1053.003</id></mitre>
+      <group>audit,soc_persistence,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:L06
+  positive: Write /etc/cron.d/soc-lab-{run} with a job scheduled for 31 February, which never runs.
+  control: Write the same content to /var/lib/soc-lab/cron-staging, watched with key soc_cron_control.
+  evidence:
+    positive: {data.audit.key: "^soc_cron_change$", full_log: "soc-lab-{run}"}
+    control: {data.audit.key: "^soc_cron_control$", full_log: "soc-lab-{run}"}
+false_positives:
+  - Package installation and configuration management that deliver cron jobs.
+response:
+  - Read the new job, its owner and command. Correlate with package and deployment records before removing it.
+references: ["https://attack.mitre.org/techniques/T1053/003/"]

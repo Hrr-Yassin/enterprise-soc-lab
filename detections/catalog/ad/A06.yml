@@ -1,0 +1,39 @@
+id: A06
+title: Group Policy object files modified
+version: 1.0.0
+status: production
+platform: ad
+category: defense-evasion
+objective: Detect changes to Group Policy files in SYSVOL, independent of directory auditing on policy containers.
+telemetry:
+  source: Wazuh FIM (real time) on C:\Windows\SYSVOL\domain\Policies on the domain controller
+  events: ["syscheck modification or addition under SYSVOL Policies"]
+  prerequisites: [domain-controllers agent group monitors SYSVOL Policies in real time]
+severity: high
+mitre: [T1484.001]
+rule:
+  id: "100606"
+  level: 11
+  xml: |
+    <rule id="100606" level="11">
+      <if_sid>550,553,554</if_sid>
+      <field name="file" type="pcre2">(?i)\\sysvol\\domain\\policies\\\{[0-9a-f-]+\}\\</field>
+      <description>SOC lab: Group Policy file changed: $(file)</description>
+      <mitre><id>T1484.001</id></mitre>
+      <group>syscheck,soc_ad,soc_policy,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:A06
+  positive: Set-GPRegistryValue on the unlinked SOC-Validation-GPO. Cleanup removes the value.
+  control: Write gpo-control-{run}.txt in the FIM-watched C:\ProgramData\SocLab\watched folder.
+  replay: not-applicable
+  replay_note: FIM events use the Wazuh integrity protocol and cannot be replayed through Logtest.
+  evidence:
+    positive: {syscheck.path: "(?i)policies.{1,2}\\{11111111-2222-4333-8444-555555555555\\}"}
+    control: {syscheck.path: "(?i)gpo-control-{run}\\.txt$"}
+false_positives:
+  - Planned GPO edits through GPMC, which should match change records.
+response:
+  - Identify the GPO and the editing account from DC logons, diff it against the backup and restore if unapproved.
+references: ["https://attack.mitre.org/techniques/T1484/001/"]

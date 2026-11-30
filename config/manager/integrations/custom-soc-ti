@@ -1,0 +1,55 @@
+#!/var/ossec/framework/python/bin/python3
+# Wazuh integration: enrich SOC threat-intelligence matches from the local indicator index.
+# It performs no network lookups. The enrichment is queued back to analysisd as a new event.
+import json
+import socket
+import sys
+
+INDEX = "/var/ossec/etc/lists/soc-ti-index.json"
+QUEUE = "/var/ossec/queue/sockets/queue"
+FIELDS = {
+    "100801": ("domain", "data.dns.rrname"), "100802": ("ipv4", "data.src_ip"),
+    "100803": ("ipv4", "data.dest_ip"), "100804": ("sha256", "data.win.eventdata.hashes"),
+    "100805": ("domain", "data.win.eventdata.queryName"), "100806": ("sha256", "syscheck.sha256_after"),
+    "100807": ("domain", "data.http.hostname"),
+}
+
+
+def get(record, dotted):
+    for part in dotted.split("."):
+        if not isinstance(record, dict):
+            return None
+        record = record.get(part)
+    return record
+
+
+def main(alert_path):
+    with open(alert_path) as stream:
+        alert = json.load(stream)
+    rule = str(alert.get("rule", {}).get("id"))
+    if rule not in FIELDS:
+        return
+    kind, path = FIELDS[rule]
+    value = get(alert, path)
+    if not isinstance(value, str):
+        return
+    with open(INDEX) as stream:
+        index = json.load(stream)
+    record = index.get(f"{kind}:{value}") or {}
+    sources = record.get("sources", [])
+    enrichment = {"indicator": record.get("value", value), "type": kind, "matched_rule": rule,
+                  "found": bool(record), "confidence": record.get("confidence", 0),
+                  "sources": "+".join(item["source"] for item in sources) or "unknown",
+                  "context": "; ".join(item.get("context", "") for item in sources)[:300],
+                  "first_seen": record.get("first_seen"), "last_seen": record.get("last_seen"),
+                  "expires": record.get("expires"), "source_alert_id": alert.get("id"),
+                  "source_agent": (alert.get("agent") or {}).get("name"),
+                  "source_rule_description": alert.get("rule", {}).get("description")}
+    message = "1:soc-ti-enrichment:" + json.dumps({"soc_ti_enrichment": enrichment}, separators=(",", ":"))
+    with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as queue:
+        queue.connect(QUEUE)
+        queue.send(message.encode())
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

@@ -1,0 +1,38 @@
+id: L01
+title: SSH brute force against nonexistent accounts
+version: 2.0.0
+status: production
+platform: linux
+category: credential-access
+objective: Detect repeated SSH logins for nonexistent accounts from one source address within two minutes.
+telemetry:
+  source: OpenSSH sshd via rsyslog on soc-linux
+  events: ["sshd 'Invalid user' records decoded by the stock sshd decoder"]
+  prerequisites: [rsyslog forwards sshd to /var/log/soc-lab/system.log]
+severity: high
+mitre: [T1110.001]
+rule:
+  id: "100201"
+  level: 10
+  xml: |
+    <rule id="100201" level="10">
+      <if_sid>5712</if_sid>
+      <description>SOC lab: SSH brute force for nonexistent accounts from $(srcip)</description>
+      <mitre><id>T1110.001</id></mitre>
+      <group>authentication_failures,soc_identity,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:L01
+  positive: Eight real SSH connections for lab-{run} from 127.0.0.2 against the guest sshd.
+  control: Seven real SSH connections for lab-{run} from 127.0.0.3, one below the stock threshold.
+  evidence:
+    positive: {data.srcip: "^127\\.0\\.0\\.2$", data.srcuser: "^lab-{run}$"}
+    control: {data.srcip: "^127\\.0\\.0\\.3$", data.srcuser: "^lab-{run}$"}
+  supersedes: "D01 fixture (stock rule 5763), kept as a regression replay"
+false_positives:
+  - Automation with a stale account name, or a shared NAT address aggregating unrelated clients.
+response:
+  - Identify the source, the attempted account names and any later successful login from the same address.
+  - Block or rate-limit the source only after confirming it is not an approved scanner or jump host.
+references: ["https://attack.mitre.org/techniques/T1110/001/"]

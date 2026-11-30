@@ -1,0 +1,91 @@
+<!-- SOC platform events: exercise ledgers written by the allowlisted exercise actions. -->
+<rule id="100990" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_exercise.run" type="pcre2">^[0-9a-f]{8}$</field>
+  <description>SOC lab exercise: $(soc_exercise.scenario) $(soc_exercise.phase) on $(soc_exercise.host) ($(soc_exercise.status))</description>
+  <options>no_full_log</options>
+  <group>soc_exercise,soc_validation,</group>
+</rule>
+<!-- Incident management events from scripts/socctl.py. -->
+<rule id="100910" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_case.event">^opened$</field>
+  <description>SOC case $(soc_case.case_id) opened: $(soc_case.priority) $(soc_case.title)</description>
+  <options>no_full_log</options>
+  <group>soc_case,soc_platform,</group>
+</rule>
+<rule id="100911" level="10">
+  <if_sid>100910</if_sid>
+  <field name="soc_case.priority">^P1$</field>
+  <description>SOC case $(soc_case.case_id) opened with priority P1: $(soc_case.title)</description>
+  <options>no_full_log</options>
+  <group>soc_case,soc_platform,soc_notification,</group>
+</rule>
+<rule id="100912" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_case.event">^closed$</field>
+  <description>SOC case $(soc_case.case_id) closed (MTTR $(soc_case.mttr_seconds)s)</description>
+  <options>no_full_log</options>
+  <group>soc_case,soc_platform,</group>
+</rule>
+<rule id="100913" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_case.event">^audit$</field>
+  <description>SOC audit: $(soc_case.actor) $(soc_case.operation) $(soc_case.object)</description>
+  <options>no_full_log</options>
+  <group>soc_case,soc_audit,soc_platform,</group>
+</rule>
+<rule id="100914" level="8">
+  <if_sid>100913</if_sid>
+  <field name="soc_case.operation">^denied$</field>
+  <description>SOC audit: $(soc_case.actor) was denied $(soc_case.object)</description>
+  <options>no_full_log</options>
+  <group>soc_case,soc_audit,soc_platform,soc_rbac,</group>
+</rule>
+<!-- Response action results shipped by endpoint agents. -->
+<rule id="100920" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_response.request">\.+</field>
+  <description>SOC response $(soc_response.action) on $(soc_response.host): $(soc_response.status)</description>
+  <options>no_full_log</options>
+  <group>soc_response,soc_platform,</group>
+</rule>
+<rule id="100921" level="7">
+  <if_sid>100920</if_sid>
+  <field name="soc_response.status" type="pcre2">^(?:refused|failed|rollback-failed)$</field>
+  <description>SOC response $(soc_response.action) on $(soc_response.host) was $(soc_response.status)</description>
+  <options>no_full_log</options>
+  <group>soc_response,soc_platform,</group>
+</rule>
+<!-- Operational health from scripts/soc_monitor.py. -->
+<rule id="100930" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_health.event">^summary$</field>
+  <description>SOC health: $(soc_health.ok) ok, $(soc_health.warning) warning, $(soc_health.critical) critical checks</description>
+  <options>no_full_log</options>
+  <group>soc_health,soc_platform,</group>
+</rule>
+<rule id="100931" level="7">
+  <decoded_as>json</decoded_as>
+  <field name="soc_health.event">^check$</field>
+  <field name="soc_health.status">^warning$</field>
+  <description>SOC health warning: $(soc_health.check) = $(soc_health.value) $(soc_health.detail)</description>
+  <options>no_full_log</options>
+  <group>soc_health,soc_platform,</group>
+</rule>
+<rule id="100932" level="12">
+  <decoded_as>json</decoded_as>
+  <field name="soc_health.event">^check$</field>
+  <field name="soc_health.status">^critical$</field>
+  <description>SOC health critical: $(soc_health.check) = $(soc_health.value) $(soc_health.detail)</description>
+  <options>no_full_log</options>
+  <group>soc_health,soc_platform,soc_notification,</group>
+</rule>
+<!-- Bounded load-test events from scripts/perf_test.py; deleted after each measured stage. -->
+<rule id="100950" level="3">
+  <decoded_as>json</decoded_as>
+  <field name="soc_load.run" type="pcre2">^[0-9a-f]{8}$</field>
+  <description>SOC load test event $(soc_load.seq) at stage $(soc_load.stage)</description>
+  <options>no_full_log</options>
+  <group>soc_load,soc_platform,</group>
+</rule>

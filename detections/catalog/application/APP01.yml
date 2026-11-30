@@ -1,0 +1,40 @@
+id: APP01
+title: Inventory export denied for a service identity
+version: 1.1.0
+status: production
+platform: application
+category: collection
+objective: Detect a service principal attempting the data export action it is not authorized to use.
+telemetry:
+  source: Lab inventory application JSON authorization log
+  events: ["app.action=export with app.actor_type=service and app.decision=deny"]
+  prerequisites: [The application writes /var/log/soc-lab/app.jsonl, collected as JSON]
+severity: medium
+mitre: []
+mitre_note: An authorization denial inside the lab application does not establish an ATT&CK technique.
+rule:
+  id: "100100"
+  level: 8
+  xml: |
+    <rule id="100100" level="8">
+      <decoded_as>json</decoded_as>
+      <field name="app.service">^soc-inventory$</field>
+      <field name="app.action">^export$</field>
+      <field name="app.actor_type">^service$</field>
+      <field name="app.decision">^deny$</field>
+      <description>SOC lab: Inventory export denied for a service identity</description>
+      <group>soc_application,soc_policy,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:D10
+  positive: The service identity requests /inventory/export and receives 403.
+  control: The same identity requests /health and receives 200.
+  evidence:
+    positive: {data.soc_run: "^{run}$", data.soc_phase: "^positive$", data.app.action: "^export$"}
+    control: {data.soc_run: "^{run}$", data.soc_phase: "^control$", data.app.action: "^health$"}
+false_positives:
+  - A stale deployment token or a route misconfiguration after a release.
+response:
+  - Compare the service deployment and recent permission changes, and confirm that no records were returned.
+references: []

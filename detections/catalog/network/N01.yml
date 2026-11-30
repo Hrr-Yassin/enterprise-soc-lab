@@ -1,0 +1,40 @@
+id: N01
+title: DNS query for a disallowed lab namespace
+version: 1.0.0
+status: production
+platform: network
+category: policy
+objective: Detect a lab client resolving names under the disallowed *.unapproved.soc.test namespace.
+telemetry:
+  source: Passive Suricata 8.0.8 sensor on virbr-idlab, EVE JSON read by the manager
+  events: ["Suricata dns alert 9900201 with soc_sensor idlab-bridge"]
+  prerequisites: [Bridge sensor running (scripts/host/privileged-setup.sh), manager reads /var/log/soc-sensor/eve.json]
+severity: medium
+mitre: []
+mitre_note: A namespace policy violation does not by itself establish a technique.
+rule:
+  id: "100701"
+  level: 7
+  xml: |
+    <rule id="100701" level="7">
+      <if_sid>86601</if_sid>
+      <field name="alert.signature_id">^9900201$</field>
+      <field name="soc_sensor">^idlab-bridge$</field>
+      <description>SOC network: $(alert.signature) from $(src_ip) to $(dest_ip):$(dest_port)</description>
+      <group>suricata,soc_network,</group>
+    </rule>
+validation:
+  method: native-sensor
+  exercise: workstation:NETWS
+  observer: sensor
+  positive: "{run}.unapproved.soc.test queried from LAB-WS01 against LAB-DC01."
+  control: "{run}.approved.soc.test queried against LAB-DC01."
+  evidence:
+    positive: {data.alert.signature_id: "^9900201$", data.dns: "{run}\\.unapproved\\.soc\\.test"}
+    control: {data.event_type: "^dns$", data.dns.rrname: "^{run}\\.approved\\.soc\\.test$"}
+  offline_test: scripts/sensor_test.py replays the same signature in a private network namespace
+false_positives:
+  - New internal namespaces that are not yet in the allowlist.
+response:
+  - Identify the client process from Sysmon 22 on the host and the purpose of the name.
+references: []

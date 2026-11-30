@@ -1,0 +1,55 @@
+{
+  "statuses": ["new", "triage", "investigating", "containment", "recovery", "resolved", "closed"],
+  "transitions": {
+    "new": ["triage", "closed"], "triage": ["investigating", "resolved", "closed"],
+    "investigating": ["containment", "resolved"], "containment": ["recovery", "investigating"],
+    "recovery": ["resolved"], "resolved": ["closed", "investigating"], "closed": []
+  },
+  "roles": {
+    "soc-l1": {"can": ["view", "note", "triage", "assign-self"], "description": "SOC Level 1 analyst"},
+    "soc-l2": {"can": ["view", "note", "triage", "assign", "status", "collect", "request"], "description": "SOC Level 2 analyst"},
+    "soc-ir": {"can": ["view", "note", "triage", "assign", "status", "collect", "request", "approve", "execute", "rollback", "verify", "close"],
+               "description": "Incident responder"},
+    "soc-admin": {"can": ["view", "note", "triage", "assign", "status", "collect", "request", "approve", "execute", "rollback", "verify", "close", "audit"],
+                  "description": "SOC administrator"},
+    "soc-auditor": {"can": ["view", "audit"], "description": "Read-only auditor"}
+  },
+  "actions": {
+    "collect": {"script": "soc-response.sh", "platforms": ["linux"], "disruptive": false, "rollback": null,
+                "description": "Capture volatile evidence: processes, sockets and recent authentication records"},
+    "contain-ip": {"script": "soc-response.sh", "platforms": ["linux"], "disruptive": true, "rollback": "release-ip",
+                   "verify": "ip:{target}", "verify_contained": "^[1-9]\\d* deny pattern", "verify_released": "^0 deny pattern",
+                   "description": "Deny SSH logins from one lab source address at the service"},
+    "restore-file": {"script": "soc-response.sh", "platforms": ["linux"], "disruptive": true, "rollback": null,
+                     "verify": "file:{target}", "description": "Restore an allowlisted monitored file from its baseline"},
+    "disable-account": {"script": "soc-response.cmd", "platforms": ["windows"], "disruptive": true, "rollback": "enable-account",
+                        "verify": "account:{target}", "verify_contained": "enabled=False", "verify_released": "enabled=True",
+                        "description": "Disable one disposable socval-* validation account"}
+  },
+  "playbooks": {
+    "credential-access": {"recommendations": [
+      "Confirm the source address and every account it targeted.",
+      "Check for a later successful authentication from the same source.",
+      "Collect volatile evidence before containment.",
+      "Contain the source at the service if attempts continue; release it after verification."],
+      "actions": ["collect", "contain-ip"]},
+    "privilege-escalation": {"recommendations": [
+      "Verify the change against an approved request.",
+      "Review recent activity by the account that gained privileges.",
+      "Remove the membership or disable the account if unapproved."],
+      "actions": ["collect", "disable-account"]},
+    "persistence": {"recommendations": [
+      "Identify the mechanism (service, task, cron, run key, account) and its creator.",
+      "Preserve the artifact and its hash before removal.",
+      "Remove the persistence and confirm it does not reappear."],
+      "actions": ["collect"]},
+    "impact": {"recommendations": [
+      "Compare the changed object with the approved baseline.",
+      "Restore from the baseline and verify the hash."],
+      "actions": ["collect", "restore-file"]},
+    "default": {"recommendations": [
+      "Validate the alert against the detection's known false positives.",
+      "Collect context from the endpoint and neighbouring telemetry."],
+      "actions": ["collect"]}
+  }
+}

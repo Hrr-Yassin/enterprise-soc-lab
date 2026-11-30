@@ -1,0 +1,29 @@
+{
+ "detection": "APP03",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"soc_case\":\"APP03\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.1\",\"method\":\"GET\",\"event_time\":\"2026-11-28T21:40:32.808+00:00\",\"action\":\"search\",\"query\":\"widget' UNION SELECT lab_marker 098532da\",\"decision\":\"deny\",\"reason\":\"input_validation\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"control\",\"soc_case\":\"APP03\",\"app\":{\"service\":\"soc-inventory\",\"client_ip\":\"127.0.0.1\",\"method\":\"GET\",\"event_time\":\"2026-11-28T21:40:26.449+00:00\",\"action\":\"search\",\"query\":\"widget-098532da\",\"decision\":\"allow\",\"reason\":\"ok\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

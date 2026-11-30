@@ -1,0 +1,39 @@
+id: W01
+title: Member added to the local Administrators group
+version: 2.0.0
+status: production
+platform: windows
+category: privilege-escalation
+objective: Detect any addition to BUILTIN\Administrators (S-1-5-32-544) on a Windows host.
+telemetry:
+  source: Windows Security 4732 (Security Group Management auditing)
+  events: ["4732 with targetSid S-1-5-32-544"]
+  prerequisites: [Security Group Management success auditing]
+severity: high
+mitre: [T1098.007]
+rule:
+  id: "100122"
+  level: 11
+  xml: |
+    <rule id="100122" level="11">
+      <if_sid>60144,60154</if_sid>
+      <field name="win.system.eventID">^4732$</field>
+      <field name="win.eventdata.targetSid">^S-1-5-32-544$</field>
+      <description>SOC lab: Member added to local Administrators on $(win.system.computer)</description>
+      <mitre><id>T1098.007</id></mitre>
+      <group>group_changed,soc_identity,soc_privilege,</group>
+    </rule>
+validation:
+  method: native
+  exercise: workstation:W01
+  positive: Add the disabled fixture socval-member to Administrators. Cleanup removes it.
+  control: Add socval-member to Event Log Readers (S-1-5-32-573).
+  evidence:
+    positive: {data.win.system.eventID: "^4732$", data.win.eventdata.targetSid: "^S-1-5-32-544$", data.win.eventdata.memberSid: "."}
+    control: {data.win.system.eventID: "^4732$", data.win.eventdata.targetSid: "^S-1-5-32-573$"}
+  supersedes: "D02 fixture (rule 100102), kept as a regression replay"
+false_positives:
+  - Approved helpdesk elevation and software installers that add service principals.
+response:
+  - Identify the actor (subjectUserName), the member and the host; confirm a change ticket; remove the membership if unapproved.
+references: ["https://attack.mitre.org/techniques/T1098/007/"]

@@ -1,0 +1,39 @@
+id: APP04
+title: Path traversal attempt in a file request
+version: 1.0.0
+status: production
+platform: application
+category: initial-access
+objective: Detect directory traversal sequences in a file name parameter.
+telemetry:
+  source: Lab inventory application JSON request log
+  events: ["app.action=file_read with the raw app.path_param value"]
+  prerequisites: [The application records the decoded file parameter]
+severity: medium
+mitre: [T1190]
+rule:
+  id: "100404"
+  level: 9
+  xml: |
+    <rule id="100404" level="9">
+      <decoded_as>json</decoded_as>
+      <field name="app.service">^soc-inventory$</field>
+      <field name="app.action">^file_read$</field>
+      <field name="app.path_param" type="pcre2">(?i)(?:\.\.[/\\]|%2e%2e(?:%2f|%5c)|^/etc/|^[a-z]:\\)</field>
+      <description>SOC lab: Path traversal attempt in a file request from $(app.client_ip)</description>
+      <mitre><id>T1190</id></mitre>
+      <group>attack,soc_application,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:APP04
+  positive: Request /files?name=../../../../etc/passwd#{run}.
+  control: Request /files?name=report-{run}.txt.
+  evidence:
+    positive: {data.soc_run: "^{run}$", data.soc_phase: "^positive$", data.app.action: "^file_read$"}
+    control: {data.soc_run: "^{run}$", data.soc_phase: "^control$", data.app.action: "^file_read$"}
+false_positives:
+  - Clients that send relative paths for legitimate nested resources.
+response:
+  - Confirm the request was rejected and that no file outside the storage root was served.
+references: ["https://attack.mitre.org/techniques/T1190/"]

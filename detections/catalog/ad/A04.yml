@@ -1,0 +1,40 @@
+id: A04
+title: RC4 Kerberos service ticket issued for a user service account
+version: 1.0.0
+status: production
+platform: ad
+category: credential-access
+objective: Detect a successful TGS issued with RC4-HMAC for a non-machine service account, the material Kerberoasting cracks offline.
+telemetry:
+  source: Windows Security 4769 on the domain controller
+  events: ["4769 with TicketEncryptionType 0x17, status 0x0 and a ServiceName that is not a machine or krbtgt account"]
+  prerequisites: [Kerberos Service Ticket Operations success auditing]
+severity: high
+mitre: [T1558.003]
+rule:
+  id: "100604"
+  level: 10
+  xml: |
+    <rule id="100604" level="10">
+      <if_sid>60106</if_sid>
+      <field name="win.system.eventID">^4769$</field>
+      <field name="win.eventdata.ticketEncryptionType">^0x17$</field>
+      <field name="win.eventdata.status">^0x0$</field>
+      <field name="win.eventdata.serviceName" type="pcre2">^(?!krbtgt$)[^$]+$</field>
+      <description>SOC lab: RC4 service ticket issued for $(win.eventdata.serviceName) to $(win.eventdata.targetUserName)</description>
+      <mitre><id>T1558.003</id></mitre>
+      <group>soc_identity,soc_ad,soc_kerberos,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:A04
+  positive: Request a service ticket for HTTP/socval-rc4 (msDS-SupportedEncryptionTypes 0x4).
+  control: Request a service ticket for HTTP/socval-aes (AES only).
+  evidence:
+    positive: {data.win.system.eventID: "^4769$", data.win.eventdata.serviceName: "^socval-rc4$"}
+    control: {data.win.system.eventID: "^4769$", data.win.eventdata.serviceName: "^socval-aes$"}
+false_positives:
+  - Legacy applications whose service accounts still allow only RC4.
+response:
+  - Identify the requesting account and host, check for many SPNs requested together and move the service account to AES with a long secret.
+references: ["https://attack.mitre.org/techniques/T1558/003/"]

@@ -1,0 +1,29 @@
+{
+ "detection": "L04",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "Nov 28 21:40:32 soc-linux systemd[1]: Started soc-lab-sandbox-098532da.service - SOC lab job sandbox-098532da.",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "Nov 28 21:40:26 soc-linux systemd[1]: Started soc-lab-inventory-098532da.service - SOC lab job inventory-098532da.",
+     "location": "/var/log/soc-lab/system.log",
+     "log_format": "syslog"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+id: W02
+title: Process started from the Public user profile
+version: 2.0.0
+status: production
+platform: windows
+category: execution
+objective: Detect executables launched directly from C:\Users\Public, a location every user can write.
+telemetry:
+  source: Sysmon Event 1 (ProcessCreate)
+  events: ["Sysmon 1 with Image directly under \\Users\\Public\\"]
+  prerequisites: [Sysmon with the lab configuration]
+severity: medium
+mitre: []
+mitre_note: The launch location alone does not establish a technique; the image, parent and hash decide that.
+rule:
+  id: "100126"
+  level: 8
+  xml: |
+    <rule id="100126" level="8">
+      <if_group>sysmon_event1</if_group>
+      <field name="win.eventdata.image" type="pcre2">(?i)^[a-z]:\\\\Users\\\\Public\\\\[^\\\\]+\.exe$</field>
+      <description>SOC lab: Process started from the Public profile: $(win.eventdata.image)</description>
+      <group>soc_execution,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W02
+  positive: Copy HOSTNAME.EXE to C:\Users\Public\soc-{run}-w02.exe and run it.
+  control: Run the same copy from C:\Program Files\SocLab.
+  evidence:
+    positive: {data.win.system.eventID: "^1$", data.win.eventdata.image: "(?i)Users.{1,4}Public.{1,4}soc-{run}-w02\\.exe$"}
+    control: {data.win.system.eventID: "^1$", data.win.eventdata.image: "(?i)Program Files.{1,4}SocLab.{1,4}soc-{run}-w02\\.exe$"}
+  supersedes: "D06 fixture (rule 100106), kept as a regression replay"
+  native_finding: "Native eventchannel paths carry doubled backslashes; the fixture-era pattern would not have matched them."
+false_positives:
+  - Portable tools that users run from shared folders.
+response:
+  - Check the hash, signature, parent and user. Quarantine the file if it is not an approved tool.
+references: []

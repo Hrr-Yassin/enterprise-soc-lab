@@ -1,0 +1,29 @@
+{
+ "detection": "APP01",
+ "cases": [
+  {
+   "name": "positive native capture 098532da",
+   "phase": "positive",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"positive\",\"app\":{\"service\":\"soc-inventory\",\"actor\":\"inventory-worker\",\"actor_type\":\"service\",\"action\":\"export\",\"decision\":\"deny\",\"event_time\":\"2026-11-28T21:40:32.794+00:00\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 098532da",
+   "phase": "control",
+   "origin": "native:098532da",
+   "events": [
+    {
+     "event": "{\"soc_run\":\"098532da\",\"soc_phase\":\"control\",\"app\":{\"service\":\"soc-inventory\",\"actor\":\"inventory-worker\",\"actor_type\":\"service\",\"action\":\"health\",\"decision\":\"allow\",\"event_time\":\"2026-11-28T21:40:26.442+00:00\"}}",
+     "location": "/var/log/soc-lab/app.jsonl",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

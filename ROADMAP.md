@@ -1,14 +1,12 @@
 # Implementation roadmap
 
-The current lab uses the single-host deployment in [ADR 001](docs/adr-001-deployment.md). The original design is retained in the Phase 0 commit `7f82d20`.
+The upgrade uses the single-host design in [ADR 001](docs/adr-001-deployment.md). The original Phase 0 design is retained at `7f82d20`.
 
-| Milestone | Evidence to date | Remaining acceptance |
+| Milestone | Release evidence | Remaining scope |
 | --- | --- | --- |
-| Wazuh and Linux deployment | Verified host TLS, running project services and the isolated active guest. Routine startup reused the running stack. Resource samples cover run 9007ca4b. | A clean-room installation and full-stack shutdown drill remain future exercises. |
-| Detection engineering | Run 9007ca4b verified ten indexed positives and received controls with zero target matches. All six native Logtest records passed. | Expand the control and false-positive corpus for broader workloads. |
-| Windows and Sysmon | Two Windows-shaped fixtures passed through the Linux agent and were indexed. The native collection and Sysmon policy files are in the repository. | Obtain a dedicated authorized Windows VM and validate native events and controls. |
-| Incident response | Three simulated investigations preserve the baseline and cite manager and index evidence from the accepted run. Markdown and PDF versions are available. | Extend investigations when native Windows evidence is available. |
-| Analyst dashboard | Visible Chromium rendered the live dashboards and an active Linux endpoint. Reviewed screenshots of Operations and the Agents table are retained with the project. | Repeat dashboard verification after major source or dependency changes. |
-| Portfolio | Deployment instructions, curated runtime evidence, resource measurements, reports and demonstration material are ready for review. | Publish to the remote repository after approval. |
+| P0 native endpoints and sensor | Existing Linux and Windows VM identities and agent connectivity verified. Manager archives contain native Security, Sysmon, AD, Linux and passive bridge data. | The sensor monitors the isolated identity bridge. |
+| P1 detections and response | 41 native detections, 78 isolated replay cases, 14 sensor checks, verified scoped approval, a retained containment rollback, and a lossless 180-second run at 200 EPS. | The earlier 800 EPS delivery gap remains unattributed. Multi-hour load remains unmeasured. |
+| P2 intelligence and hunting | Live indicator matching and enrichment, tested expiry, ten indexed hunts, and 26 evidence-backed ATT&CK entries. | The hunt evidence identifies hypotheses that need further corroboration. |
+| P3 operations and recovery | Five role checks, reviewed dashboards, successful scheduled jobs, verified retention policy, and isolated restore evidence. | Full-interval deletion, clean-room deployment, and host-loss recovery remain unobserved. |
 
-See the [handoff](HANDOFF.md) for the current blockers and next actions.
+[Consolidated acceptance](PROGRESS.md) · [Handoff](HANDOFF.md)

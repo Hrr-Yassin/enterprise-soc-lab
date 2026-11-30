@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise SOC lab architecture</title>
+  <desc id="desc">A Fedora host runs the Wazuh manager, indexer and dashboard in rootless Podman, a dedicated Debian guest, a passive Suricata sensor on the isolated identity-lab bridge, and host-side SOC services. LAB-DC01 and LAB-WS01 on the bridge send telemetry through a loopback agent relay.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
+      .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 6 5; }
+      .core { fill: #eef2ff; stroke: #6366f1; }
+      .sensor { fill: #ecfeff; stroke: #0891b2; }
+      .win { fill: #eff6ff; stroke: #2563eb; }
+      .linux { fill: #f0fdf4; stroke: #16a34a; }
+      .ops { fill: #fff7ed; stroke: #ea580c; }
+      .h { font-size: 15px; font-weight: 600; fill: #0f172a; }
+      .t { font-size: 12.5px; fill: #334155; }
+      .s { font-size: 11.5px; fill: #64748b; }
+      .z { font-size: 13px; font-weight: 600; fill: #475569; }
+      .flow { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="760" fill="#ffffff"/>
+  <text x="24" y="34" font-size="20" font-weight="700" fill="#0f172a">Enterprise SOC lab: deployed architecture</text>
+  <text x="24" y="56" class="s">Single Fedora host, SELinux enforcing. Central services are rootless and bound to loopback. Lab guests are isolated from the internet.</text>
+
+  <!-- Host zone -->
+  <rect x="16" y="72" width="1168" height="672" rx="14" class="zone"/>
+  <text x="32" y="96" class="z">Fedora host (KVM, rootless Podman, firewalld)</text>
+
+  <!-- Central Wazuh stack -->
+  <rect x="440" y="112" width="400" height="236" rx="12" class="box core"/>
+  <text x="458" y="138" class="h">Wazuh 4.14.10 (rootless Podman, internal network)</text>
+  <rect x="458" y="152" width="170" height="86" rx="8" class="box"/>
+  <text x="470" y="174" class="h">Manager</text>
+  <text x="470" y="194" class="t">analysisd · 70 custom rules</text>
+  <text x="470" y="212" class="t">TI CDB lists · enrichment</text>
+  <text x="470" y="230" class="t">agent groups · AR</text>
+  <rect x="652" y="152" width="170" height="86" rx="8" class="box"/>
+  <text x="664" y="174" class="h">Indexer</text>
+  <text x="664" y="194" class="t">alerts · soc-cases</text>
+  <text x="664" y="212" class="t">soc-audit · soc-metrics</text>
+  <text x="664" y="230" class="t">ISM 7-day retention</text>
+  <rect x="458" y="252" width="364" height="80" rx="8" class="box"/>
+  <text x="470" y="274" class="h">Dashboard 127.0.0.1:8443</text>
+  <text x="470" y="294" class="t">9 SOC dashboards · RBAC (L1, L2, IR, admin, auditor)</text>
+  <text x="470" y="312" class="t">TLS from the project CA</text>
+  <path class="flow" d="M628,196 L652,196"/>
+  <path class="flow" d="M737,238 L737,252"/>
+
+  <!-- Host SOC services -->
+  <rect x="880" y="112" width="288" height="236" rx="12" class="box ops"/>
+  <text x="898" y="138" class="h">Host SOC services (Python)</text>
+  <text x="898" y="162" class="t">Detection-as-Code: 41 detections, CI</text>
+  <text x="898" y="182" class="t">socctl: cases, approvals, audit chain</text>
+  <text x="898" y="202" class="t">ti.py: feeds, TLP, scoring, expiry</text>
+  <text x="898" y="222" class="t">hunt.py: 10 reproducible hunts</text>
+  <text x="898" y="242" class="t">soc_monitor: health every 2 min</text>
+  <text x="898" y="262" class="t">backup: encrypted, isolated restore</text>
+  <text x="898" y="282" class="t">campaign.py: native acceptance</text>
+  <text x="898" y="306" class="s">Write JSON events the manager reads;</text>
+  <text x="898" y="322" class="s">act through the authenticated API</text>
+  <path class="flow" d="M880,230 L840,230"/>
+
+  <!-- Linux guest -->
+  <rect x="40" y="112" width="360" height="160" rx="12" class="box linux"/>
+  <text x="58" y="138" class="h">soc-linux (QEMU/KVM, Debian 12)</text>
+  <text x="58" y="160" class="t">Wazuh agent 001 · Auditd · FIM · rsyslog</text>
+  <text x="58" y="180" class="t">loopback Suricata (legacy D07/D08)</text>
+  <text x="58" y="200" class="t">lab HTTP application (APP01-APP06)</text>
+  <text x="58" y="220" class="t">user-mode network, restrict=on</text>
+  <text x="58" y="246" class="s">guestfwd 10.0.2.100:1514 to the manager</text>
+  <path class="flow" d="M400,190 L458,190"/>
+
+  <!-- Bridge zone -->
+  <rect x="40" y="372" width="1128" height="352" rx="12" class="zone"/>
+  <text x="58" y="398" class="z">Isolated identity-lab bridge virbr-idlab 192.0.2.0/24 (no forwarding, no DHCP)</text>
+
+  <rect x="60" y="418" width="330" height="160" rx="12" class="box win"/>
+  <text x="78" y="444" class="h">LAB-DC01 (Windows Server 2022)</text>
+  <text x="78" y="466" class="t">192.0.2.10 · corp.example.test PDC</text>
+  <text x="78" y="486" class="t">Wazuh agent 002 · Sysmon 15.22</text>
+  <text x="78" y="506" class="t">Security, DS changes, Kerberos, NTLM</text>
+  <text x="78" y="526" class="t">SYSVOL FIM · OU=SOC-Validation fixtures</text>
+  <text x="78" y="552" class="s">existing AD lab VM, snapshot soc-before-agent</text>
+
+  <rect x="430" y="418" width="330" height="160" rx="12" class="box win"/>
+  <text x="448" y="444" class="h">LAB-WS01 (win11, Windows 11 Home)</text>
+  <text x="448" y="466" class="t">192.0.2.20 · NTP from LAB-DC01</text>
+  <text x="448" y="486" class="t">Wazuh agent 003 · Sysmon 15.22</text>
+  <text x="448" y="506" class="t">Security, PowerShell 4104, Defender</text>
+  <text x="448" y="526" class="t">allowlisted exercise action (SYSTEM)</text>
+  <text x="448" y="552" class="s">existing AD lab VM, snapshot soc-before-agent</text>
+
+  <rect x="800" y="418" width="348" height="160" rx="12" class="box sensor"/>
+  <text x="818" y="444" class="h">Passive sensor: Suricata 8.0.8</text>
+  <text x="818" y="466" class="t">rootful, capture-only Podman Quadlet</text>
+  <text x="818" y="486" class="t">af-packet on virbr-idlab · 8 lab signatures</text>
+  <text x="818" y="506" class="t">DNS, HTTP, SMB, Kerberos, flows, stats</text>
+  <text x="818" y="526" class="t">EVE JSON read by the manager</text>
+  <text x="818" y="552" class="s">drops to the lab user after opening capture</text>
+
+  <rect x="60" y="606" width="1088" height="96" rx="12" class="box"/>
+  <text x="78" y="632" class="h">Host bridge address 192.0.2.1</text>
+  <text x="78" y="654" class="t">rootless systemd socket relay :1514 to the manager loopback listener 127.0.0.1:15140 · firewalld rich rule allows only TCP 1514 from the bridge subnet</text>
+  <text x="78" y="676" class="t">Administrative PowerShell Remoting to LAB-DC01 only from this host (the NET-05 negative control)</text>
+
+  <path class="flow" d="M225,578 L225,606"/>
+  <path class="flow" d="M595,578 L595,606"/>
+  <path class="flow dash" d="M974,418 L974,348"/>
+  <text x="984" y="392" class="s">EVE JSON</text>
+  <path class="flow" d="M600,606 C600,500 620,420 640,348"/>
+  <text x="612" y="596" class="s">agent channel (AES, per-agent keys)</text>
+  <path class="flow dash" d="M390,480 L430,480"/>
+  <path class="flow dash" d="M760,480 L800,480"/>
+  <text x="762" y="470" class="s">observed</text>
+</svg>

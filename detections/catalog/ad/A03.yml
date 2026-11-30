@@ -1,0 +1,44 @@
+id: A03
+title: Bulk disabling of domain accounts
+version: 1.0.0
+status: production
+platform: ad
+category: impact
+objective: Detect three or more distinct accounts disabled by the same actor within five minutes.
+telemetry:
+  source: Windows Security 4725 on the domain controller
+  events: ["4725 for distinct targetUserName values from the same subjectUserName"]
+  prerequisites: [User Account Management success auditing on DCs]
+severity: high
+mitre: [T1531]
+rule:
+  id: "100603"
+  level: 11
+  xml: |
+    <rule id="100613" level="4">
+      <if_sid>60111</if_sid>
+      <field name="win.system.eventID">^4725$</field>
+      <description>SOC lab: Domain account $(win.eventdata.targetUserName) disabled by $(win.eventdata.subjectUserName)</description>
+      <group>soc_identity,soc_ad,</group>
+    </rule>
+    <rule id="100603" level="11" frequency="3" timeframe="300">
+      <if_matched_sid>100613</if_matched_sid>
+      <same_field>win.eventdata.subjectUserName</same_field>
+      <different_field>win.eventdata.targetUserName</different_field>
+      <description>SOC lab: $(win.eventdata.subjectUserName) disabled several domain accounts in five minutes</description>
+      <mitre><id>T1531</id></mitre>
+      <group>soc_identity,soc_ad,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:A03
+  positive: Disable socval-bulk1, socval-bulk2 and socval-bulk3. Cleanup re-enables them.
+  control: Disable only socval-bulk4.
+  evidence:
+    positive: {data.win.system.eventID: "^4725$", data.win.eventdata.targetUserName: "^socval-bulk[123]$"}
+    control: {data.win.system.eventID: "^4725$", data.win.eventdata.targetUserName: "^socval-bulk4$"}
+false_positives:
+  - Leaver processing and identity-governance clean-up jobs.
+response:
+  - Confirm with HR or the identity owner, stop the actor if unapproved and re-enable affected accounts.
+references: ["https://attack.mitre.org/techniques/T1531/"]

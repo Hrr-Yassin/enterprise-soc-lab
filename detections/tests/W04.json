@@ -1,0 +1,29 @@
+{
+ "detection": "W04",
+ "cases": [
+  {
+   "name": "positive minimized native Windows EventChannel capture c3685562",
+   "phase": "positive",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>4698</EventID><Version>1</Version><Level>0</Level><Task>12804</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:01.0000000Z'/><EventRecordID>1</EventRecordID><Channel>Security</Channel><Computer>lab-endpoint.example.test</Computer></System><EventData><Data Name='SubjectUserName'>lab-principal-1</Data><Data Name='TaskName'>\\\\SOC-Validation</Data><Data Name='TaskContent'>&lt;Task&gt;&lt;Actions&gt;&lt;Exec&gt;&lt;Command&gt;C:\\\\Users\\\\Public\\\\soc-validation.exe&lt;/Command&gt;&lt;/Exec&gt;&lt;/Actions&gt;&lt;/Task&gt;</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  },
+  {
+   "name": "control minimized native Windows EventChannel capture c3685562",
+   "phase": "control",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>4698</EventID><Version>1</Version><Level>0</Level><Task>12804</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:02.0000000Z'/><EventRecordID>2</EventRecordID><Channel>Security</Channel><Computer>lab-endpoint.example.test</Computer></System><EventData><Data Name='SubjectUserName'>lab-principal-1</Data><Data Name='TaskName'>\\\\SOC-Validation</Data><Data Name='TaskContent'>&lt;Task&gt;&lt;Actions&gt;&lt;Exec&gt;&lt;Command&gt;C:\\\\Windows\\\\System32\\\\soc-validation.exe&lt;/Command&gt;&lt;/Exec&gt;&lt;/Actions&gt;&lt;/Task&gt;</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  }
+ ]
+}

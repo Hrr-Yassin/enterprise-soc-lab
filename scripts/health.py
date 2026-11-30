@@ -22,9 +22,10 @@ DASHBOARD = "enterprise-soc-dashboard"
 CA = "/etc/ssl/soc-ca.pem"
 
 
-def request(url, *, username=None, password=None, token=None, method="GET", payload=None):
+def request(url, *, username=None, password=None, token=None, method="GET", payload=None,
+            body=None, content_type=None, timeout=8):
     """Use the manager's network namespace, with authorization supplied over stdin."""
-    args = ["curl", "--silent", "--show-error", "--fail-with-body", "--max-time", "8",
+    args = ["curl", "--silent", "--show-error", "--fail-with-body", "--max-time", str(timeout),
             "--cacert", CA, "--request", method, "--config", "-", url]
     settings = []
     if username is not None:
@@ -35,8 +36,12 @@ def request(url, *, username=None, password=None, token=None, method="GET", payl
     if payload is not None:
         settings.append('header = "Content-Type: application/json"')
         settings.append("data = " + json.dumps(json.dumps(payload)))
+    if body is not None:
+        # curl config strings understand the escapes json.dumps emits when non-ASCII is kept.
+        settings.append(f'header = "Content-Type: {content_type or "application/octet-stream"}"')
+        settings.append("data-binary = " + json.dumps(body, ensure_ascii=False))
     completed = subprocess.run([PODMAN, "exec", "-i", MANAGER, *args],
-                               input="\n".join(settings), text=True, capture_output=True, timeout=12)
+                               input="\n".join(settings), text=True, capture_output=True, timeout=timeout + 4)
     if completed.returncode:
         raise RuntimeError(f"{method} {url.split('?')[0]} failed (curl exit {completed.returncode})")
     return json.loads(completed.stdout)

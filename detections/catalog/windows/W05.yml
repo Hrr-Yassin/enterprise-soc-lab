@@ -1,0 +1,39 @@
+id: W05
+title: PowerShell launched with an encoded command
+version: 1.0.0
+status: production
+platform: windows
+category: execution
+objective: Detect PowerShell started with -EncodedCommand or one of its abbreviations.
+telemetry:
+  source: Sysmon Event 1 (ProcessCreate)
+  events: ["Sysmon 1 for powershell.exe or pwsh.exe whose CommandLine uses -e, -enc or -EncodedCommand"]
+  prerequisites: [Sysmon with the lab configuration]
+severity: high
+mitre: [T1059.001, T1027.010]
+rule:
+  id: "100505"
+  level: 10
+  xml: |
+    <rule id="100505" level="10">
+      <!-- Stock 92057 claims encoded commands spawned by PowerShell; this rule also covers other parents. -->
+      <if_sid>61603,92057</if_sid>
+      <field name="win.eventdata.image" type="pcre2">(?i)\\\\(?:powershell|pwsh)\.exe$</field>
+      <field name="win.eventdata.commandLine" type="pcre2">(?i)\s-(?:e|ec|en|enc|enco|encod|encode|encoded|encodedc|encodedco|encodedcom|encodedcomm|encodedcomma|encodedcomman|encodedcommand)\s+[A-Za-z0-9+/=]{16,}</field>
+      <description>SOC lab: PowerShell started with an encoded command by $(win.eventdata.parentImage)</description>
+      <mitre><id>T1059.001</id><id>T1027.010</id></mitre>
+      <group>soc_execution,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W05
+  positive: Start powershell.exe -EncodedCommand with a base64 Write-Output soc-{run}-w05.
+  control: Start powershell.exe -Command with the same plain-text script.
+  evidence:
+    positive: {data.win.system.eventID: "^1$", data.win.eventdata.commandLine: "EncodedCommand"}
+    control: {data.win.system.eventID: "^1$", data.win.eventdata.commandLine: "soc-{run}-w05"}
+false_positives:
+  - Management agents and installers that pass encoded scripts, including some WinRM automation.
+response:
+  - Decode the command, review script block log 4104 for the same process and identify the parent and user.
+references: ["https://attack.mitre.org/techniques/T1059/001/", "https://attack.mitre.org/techniques/T1027/010/"]

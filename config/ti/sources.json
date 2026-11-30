@@ -1,0 +1,14 @@
+{
+  "note": "Public sources fetched with plain HTTPS GET. No lab data is sent. Reliability is the analyst's prior (0-100).",
+  "ttl_days": {"ipv4": 30, "domain": 90, "url": 90, "sha256": 365},
+  "half_life_days": {"ipv4": 14, "domain": 30, "url": 30, "sha256": 180},
+  "sources": [
+    {"name": "abuse.ch-feodo", "format": "feodo-json", "reliability": 85, "license": "CC0 (abuse.ch Feodo Tracker)",
+     "url": "https://feodotracker.abuse.ch/downloads/ipblocklist_recommended.json"},
+    {"name": "proofpoint-et-compromised", "format": "lines-ipv4", "reliability": 60, "license": "Emerging Threats Open blocklist",
+     "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt"},
+    {"name": "circl-osint-misp", "format": "misp-feed", "reliability": 75, "max_events": 5,
+     "allowed_tlp": ["tlp:white", "tlp:clear"], "license": "CIRCL OSINT MISP feed, TLP:CLEAR events only",
+     "url": "https://www.circl.lu/doc/misp/feed-osint/"}
+  ]
+}

@@ -1,0 +1,341 @@
+{
+ "generated": "2026-11-29T22:32:52.971858+00:00",
+ "campaign_runs": [
+  "5991421b",
+  "c3685562",
+  "582a8b44"
+ ],
+ "mttd_seconds": {
+  "provenance": "measured-simulation",
+  "definition": "exercise action finished to first indexed target alert",
+  "n": 36,
+  "p50": 2.172,
+  "p95": 3.566,
+  "p99": 13.259,
+  "mean": 2.564
+ },
+ "false_negative_rate": {
+  "provenance": "measured-simulation",
+  "labelled_positives": 41,
+  "missed": 0,
+  "rate": 0.0
+ },
+ "false_positive_rate_on_controls": {
+  "provenance": "measured-simulation",
+  "negative_controls": 41,
+  "unobserved_controls": 0,
+  "controls_that_alerted": 0,
+  "rate": 0.0
+ },
+ "alert_severity_distribution_24h": {
+  "provenance": "measured-live",
+  "by_level": {
+   "3": 2140,
+   "4": 391,
+   "12": 196,
+   "5": 163,
+   "6": 115,
+   "8": 110,
+   "10": 81,
+   "9": 80,
+   "7": 50,
+   "11": 27,
+   "13": 2,
+   "14": 2
+  },
+  "total": 3357
+ },
+ "unexplained_detection_alerts_24h": {
+  "provenance": "measured-live",
+  "definition": "custom detections (level 7+) not attributable to lab exercises; each one needs triage",
+  "count": 277,
+  "of_total_detection_alerts": 338,
+  "by_rule": {
+   "100932": 14,
+   "100822": 12,
+   "100931": 10,
+   "100207": 1,
+   "100606": 12,
+   "100607": 8,
+   "100505": 2,
+   "100703": 4,
+   "100705": 2,
+   "100706": 2,
+   "100702": 12,
+   "100704": 2,
+   "100802": 80,
+   "100811": 80,
+   "100911": 28,
+   "100506": 2,
+   "100707": 2,
+   "100914": 2,
+   "100122": 2
+  }
+ },
+ "incident_status_distribution": {
+  "provenance": "measured-simulation",
+  "by_status": {
+   "new": 94,
+   "closed": 1
+  },
+  "by_priority": {
+   "P2": 46,
+   "P1": 28,
+   "P3": 21
+  },
+  "by_label": {
+   "simulated-exercise": 72,
+   "native": 23
+  }
+ },
+ "mttr_seconds": {
+  "provenance": "measured-simulation",
+  "definition": "first alert to resolution for closed cases (scripted analyst workflow, includes idle time while waiting for the operator)",
+  "n": 1,
+  "p50": 14241.844,
+  "p95": 14241.844,
+  "p99": 14241.844,
+  "mean": 14241.844
+ },
+ "detection_coverage": {
+  "provenance": "measured-simulation",
+  "detections": 41,
+  "native_verified": 41,
+  "failed": 0,
+  "untested": 0,
+  "by_platform": {
+   "ad": 8,
+   "application": 6,
+   "linux": 9,
+   "network": 8,
+   "windows": 10
+  },
+  "runs": [
+   "5991421b",
+   "c3685562",
+   "582a8b44"
+  ],
+  "attack_techniques_with_native_evidence": 26,
+  "techniques": [
+   "T1021.002",
+   "T1021.006",
+   "T1027.010",
+   "T1046",
+   "T1053.003",
+   "T1053.005",
+   "T1059.001",
+   "T1070.001",
+   "T1098",
+   "T1098.007",
+   "T1105",
+   "T1110.001",
+   "T1110.003",
+   "T1136.001",
+   "T1136.002",
+   "T1190",
+   "T1222.001",
+   "T1484.001",
+   "T1531",
+   "T1543.002",
+   "T1543.003",
+   "T1547.001",
+   "T1548.003",
+   "T1558.003",
+   "T1558.004",
+   "T1565.001"
+  ]
+ },
+ "endpoint_availability_pct_24h": {
+  "provenance": "measured-live",
+  "health_runs": 95,
+  "by_agent": {
+   "soc-linux": 97.87,
+   "lab-dc01": 95.74,
+   "lab-ws01": 95.74
+  }
+ },
+ "alert_processing": {
+  "provenance": "measured-live",
+  "run": "21d4407e",
+  "stages": [
+   {
+    "stage": "eps50",
+    "completeness_pct": 100.0,
+    "latency_seconds": {
+     "source_to_manager": {
+      "p50": 1.134,
+      "p95": 1.996,
+      "p99": 2.074,
+      "max": 2.1,
+      "mean": 1.141
+     },
+     "manager_to_indexer": {
+      "p50": 2.372,
+      "p95": 2.45,
+      "p99": 3.414,
+      "max": 3.43,
+      "mean": 1.963
+     },
+     "end_to_end": {
+      "p50": 3.103,
+      "p95": 4.355,
+      "p99": 4.511,
+      "max": 4.671,
+      "mean": 3.104
+     }
+    },
+    "avg_cpu_percent_of_core": {
+     "enterprise-soc-manager": 17.2,
+     "enterprise-soc-indexer": 18.8,
+     "enterprise-soc-dashboard": 0.1
+    }
+   },
+   {
+    "stage": "eps100",
+    "completeness_pct": 100.0,
+    "latency_seconds": {
+     "source_to_manager": {
+      "p50": 1.189,
+      "p95": 1.999,
+      "p99": 2.074,
+      "max": 2.117,
+      "mean": 1.194
+     },
+     "manager_to_indexer": {
+      "p50": 2.436,
+      "p95": 6.556,
+      "p99": 8.434,
+      "max": 8.448,
+      "mean": 2.468
+     },
+     "end_to_end": {
+      "p50": 3.268,
+      "p95": 8.39,
+      "p99": 9.443,
+      "max": 9.733,
+      "mean": 3.662
+     }
+    },
+    "avg_cpu_percent_of_core": {
+     "enterprise-soc-manager": 21.0,
+     "enterprise-soc-indexer": 12.9,
+     "enterprise-soc-dashboard": 0.1
+    }
+   },
+   {
+    "stage": "eps200",
+    "completeness_pct": 100.0,
+    "latency_seconds": {
+     "source_to_manager": {
+      "p50": 1.311,
+      "p95": 2.012,
+      "p99": 2.076,
+      "max": 2.125,
+      "mean": 1.306
+     },
+     "manager_to_indexer": {
+      "p50": 1.563,
+      "p95": 7.689,
+      "p99": 9.455,
+      "max": 9.478,
+      "mean": 2.843
+     },
+     "end_to_end": {
+      "p50": 3.225,
+      "p95": 9.373,
+      "p99": 10.335,
+      "max": 10.578,
+      "mean": 4.149
+     }
+    },
+    "avg_cpu_percent_of_core": {
+     "enterprise-soc-manager": 30.1,
+     "enterprise-soc-indexer": 15.3,
+     "enterprise-soc-dashboard": 0.1
+    }
+   },
+   {
+    "stage": "eps400",
+    "completeness_pct": 100.0,
+    "latency_seconds": {
+     "source_to_manager": {
+      "p50": 1.54,
+      "p95": 2.027,
+      "p99": 2.07,
+      "max": 2.118,
+      "mean": 1.527
+     },
+     "manager_to_indexer": {
+      "p50": 1.74,
+      "p95": 2.022,
+      "p99": 2.589,
+      "max": 2.634,
+      "mean": 1.429
+     },
+     "end_to_end": {
+      "p50": 2.958,
+      "p95": 3.77,
+      "p99": 3.899,
+      "max": 3.984,
+      "mean": 2.956
+     }
+    },
+    "avg_cpu_percent_of_core": {
+     "enterprise-soc-manager": 43.6,
+     "enterprise-soc-indexer": 32.1,
+     "enterprise-soc-dashboard": 0.1
+    }
+   },
+   {
+    "stage": "eps800",
+    "completeness_pct": 99.183,
+    "latency_seconds": {
+     "source_to_manager": {
+      "p50": 2.013,
+      "p95": 2.102,
+      "p99": 2.147,
+      "max": 2.161,
+      "mean": 1.998
+     },
+     "manager_to_indexer": {
+      "p50": 1.741,
+      "p95": 2.414,
+      "p99": 2.58,
+      "max": 2.622,
+      "mean": 1.764
+     },
+     "end_to_end": {
+      "p50": 3.71,
+      "p95": 4.496,
+      "p99": 4.579,
+      "max": 4.62,
+      "mean": 3.762
+     }
+    },
+    "avg_cpu_percent_of_core": {
+     "enterprise-soc-manager": 91.5,
+     "enterprise-soc-indexer": 67.4,
+     "enterprise-soc-dashboard": 0.1
+    }
+   }
+  ]
+ },
+ "telemetry_completeness_through_restarts": {
+  "provenance": "measured-live",
+  "run": "a2bc3b55",
+  "scenarios": [
+   {
+    "scenario": "restart-manager",
+    "service_recovery_seconds": 32.6,
+    "completeness_pct": 99.733,
+    "duplicates": 0
+   },
+   {
+    "scenario": "restart-indexer",
+    "service_recovery_seconds": 35.4,
+    "completeness_pct": 100.0,
+    "duplicates": 0
+   }
+  ]
+ }
+}

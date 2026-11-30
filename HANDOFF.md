@@ -1,15 +1,14 @@
 # Release handoff
 
-The local candidate on `release/soc-portfolio` uses public baseline `7f82d20` as its parent. Publication to GitHub requires owner approval. The implementation and the raw evidence remain available in the original development workspace.
+The acceptance record captures the verified release and the single-host limits. [Acceptance](PROGRESS.md)
 
-| Review area | Retained evidence |
-| --- | --- |
-| Detection and controls | [Run 9007ca4b](docs/evidence/run-9007ca4b.json), seven live guest scenarios and three fixtures. |
-| Native replay | [Six Logtest verdicts](docs/evidence/logtest-9007ca4b.json), one positive and one control each for D03, D05 and D09. |
-| Operations | [Visible dashboard captures](docs/evidence/screenshots/) and [resource measurements](docs/resources.md). |
-| Release validation | Static checks and 25 automated tests passed. Public projections were compared with retained private evidence. Three single-page PDFs and two reviewed PNGs accompany the release. |
-| Privacy | Runtime credentials, PKI, guest disks, raw logs and original captures stay in ignored directories. The snapshot carries the public GitHub no-reply identity. |
+- [x] Preserve the 41 native detections, 26 ATT&CK mappings, ten hunts and retained recovery results.
+- [x] Confirm the existing VM identities, active agents, native channels, bridge EVE, manager rules, and scheduled job results.
+- [x] Verify 78 exact-receipt replay cases, 14 Suricata checks, and 36 automated tests.
+- [x] Verify live scoped response approval with read-only collection and the retained containment rollback.
+- [x] Measure 36,000 of 36,000 unique indexed events during a 180-second run at 200 EPS.
+- [x] Capture and review the operational dashboards in visible Chromium.
 
-The lab uses a single indexer and a loopback Suricata sensor. The accepted run demonstrates the recorded workload. Native Windows EventChannel and Sysmon collection still require a dedicated licensed guest. A clean-room installation remains unverified. Weighted readiness remains 9.0/10 under the original rubric.
+The public branch contains the reviewed defensive source, sample network values and curated evidence. Raw telemetry, native exercise sources, access materials, and unreviewed screenshots are held in private lab storage. [Release pull request](https://github.com/Hrr-Yassin/enterprise-soc-lab/pull/2)
 
-Use the [deployment guide](docs/deployment.md) to resume the existing lab or provision a dedicated host. The [demo guide](docs/demo.md) can be presented using the retained run and captures.
+Start future lab checks with the existing guests. Check the dedicated `soc-linux` guest with `scripts/linux_vm.sh status` and verify `win11` and `idlab-dc01` in libvirt. Use read-only health and intake checks first. Require explicit authorization for disruptive containment and restarts.

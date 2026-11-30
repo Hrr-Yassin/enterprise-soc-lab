@@ -1,0 +1,69 @@
+{
+ "detection": "N05",
+ "cases": [
+  {
+   "name": "positive native capture 582a8b44",
+   "phase": "positive",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:21.199626+0000\",\"flow_id\":322542042924197,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":49725,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:a5suyVoGL3S8PrUNOeAj+6xPztU=\",\"tx_id\":0,\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900205,\"rev\":1,\"signature\":\"SOC LAB WinRM request to the domain controller from a non-administrative host\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-05\"]}},\"ts_progress\":\"request_complete\",\"tc_progress\":\"response_complete\",\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Microsoft WinRM Client\",\"http_content_type\":\"application/soap+xml\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":460},\"files\":[{\"filename\":\"/wsman\",\"gaps\":false,\"state\":\"CLOSED\",\"stored\":false,\"size\":198,\"tx_id\":0}],\"app_proto\":\"http\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":5,\"pkts_toclient\":3,\"bytes_toserver\":694,\"bytes_toclient\":790,\"start\":\"2026-11-29T03:03:21.140633+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":49725,\"dest_port\":5985},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 582a8b44",
+   "phase": "control",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.292505+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":0,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":401,\"length\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.481973+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":2,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_content_type\":\"multipart/encrypted\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":2247},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.290081+0000\",\"flow_id\":2067013973646691,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38380,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:kxIEBo+3khwZLJOw/8j4xwv5OII=\",\"tx_id\":0,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":401,\"length\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.632518+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":3,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_content_type\":\"multipart/encrypted\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":2983},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.654202+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":4,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_content_type\":\"multipart/encrypted\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":1187},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.662070+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":5,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_content_type\":\"multipart/encrypted\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":1104},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.896739+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":7,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_content_type\":\"multipart/encrypted\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":859},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.890197+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":6,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_content_type\":\"multipart/encrypted\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":1631},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    },
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:01:11.306506+0000\",\"flow_id\":2093548039762426,\"in_iface\":\"virbr-idlab\",\"event_type\":\"http\",\"src_ip\":\"192.0.2.1\",\"src_port\":38396,\"dest_ip\":\"192.0.2.10\",\"dest_port\":5985,\"proto\":\"TCP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:avAt4JLXzc+DltHxvqOlSRnw8/A=\",\"tx_id\":1,\"http\":{\"hostname\":\"192.0.2.10\",\"http_port\":5985,\"url\":\"/wsman\",\"http_user_agent\":\"Python PSRP Client\",\"http_method\":\"POST\",\"protocol\":\"HTTP/1.1\",\"status\":200,\"length\":0},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

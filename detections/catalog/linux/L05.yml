@@ -1,0 +1,41 @@
+id: L05
+title: Audited service policy file changed
+version: 1.2.0
+status: production
+platform: linux
+category: defense-evasion
+objective: Detect a successful write to the audited service policy file.
+telemetry:
+  source: Linux Auditd SYSCALL and PATH records
+  events: ["SYSCALL success=yes with key soc_policy_change and the policy path"]
+  prerequisites: [audit watch -w /var/lib/soc-lab/policy/service.conf -p wa -k soc_policy_change]
+severity: medium
+mitre: []
+mitre_note: The lab service policy is application configuration. No single ATT&CK technique is justified.
+rule:
+  id: "100109"
+  level: 9
+  xml: |
+    <rule id="100109" level="9">
+      <!-- The stock Python audit rule takes precedence for writes by the exercise process. -->
+      <if_sid>80700,92600</if_sid>
+      <field name="audit.type" type="pcre2">^SYSCALL$</field>
+      <field name="audit.key" type="pcre2">^soc_policy_change$</field>
+      <field name="audit.success" type="pcre2">^yes$</field>
+      <field name="audit.file.name" type="pcre2">^/var/lib/soc-lab/policy/service\.conf$</field>
+      <description>SOC lab: An audit watch recorded a successful change to the service policy</description>
+      <group>audit,soc_integrity,soc_policy,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:D09
+  positive: Write a run marker to service.conf.
+  control: Read service.conf and write control.conf, which has its own watch key.
+  evidence:
+    positive: {data.audit.key: "^soc_policy_change$", data.audit.file.name: "service\\.conf$"}
+    control: {data.audit.key: "^soc_policy_control$", data.audit.file.name: "control\\.conf$"}
+false_positives:
+  - Approved deployments or permission maintenance of the service policy.
+response:
+  - Use the audit serial, process and auid to identify the actor, then diff against the approved baseline and restore.
+references: []

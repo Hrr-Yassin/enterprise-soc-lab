@@ -1,0 +1,40 @@
+id: APP06
+title: Cross-tenant record access denied
+version: 1.0.0
+status: production
+platform: application
+category: collection
+objective: Detect a caller requesting another tenant's record, the broken object-level authorization pattern.
+telemetry:
+  source: Lab inventory application JSON authorization log
+  events: ["app.action=record_read with app.decision=deny and app.reason=cross_tenant"]
+  prerequisites: [The application enforces and logs tenant ownership for every record read]
+severity: medium
+mitre: []
+mitre_note: An application-level authorization denial does not map to one ATT&CK technique.
+rule:
+  id: "100406"
+  level: 9
+  xml: |
+    <rule id="100406" level="9">
+      <decoded_as>json</decoded_as>
+      <field name="app.service">^soc-inventory$</field>
+      <field name="app.action">^record_read$</field>
+      <field name="app.decision">^deny$</field>
+      <field name="app.reason">^cross_tenant$</field>
+      <description>SOC lab: $(app.actor_tenant) requested a $(app.resource_tenant) record</description>
+      <group>soc_application,soc_policy,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:APP06
+  positive: tenant-a requests a tenant-b record.
+  control: tenant-a requests its own record.
+  evidence:
+    positive: {data.soc_run: "^{run}$", data.soc_phase: "^positive$", data.app.action: "^record_read$"}
+    control: {data.soc_run: "^{run}$", data.soc_phase: "^control$", data.app.action: "^record_read$"}
+false_positives:
+  - Support staff sessions that legitimately switch tenants without the required scope.
+response:
+  - Review the actor's other requests for enumeration across record IDs and tenants.
+references: []

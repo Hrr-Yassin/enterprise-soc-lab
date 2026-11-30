@@ -1,0 +1,39 @@
+{
+ "detection": "A03",
+ "cases": [
+  {
+   "name": "positive minimized native Windows EventChannel capture c3685562",
+   "phase": "positive",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>4725</EventID><Version>0</Version><Level>0</Level><Task>13824</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:01.0000000Z'/><EventRecordID>1</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='TargetUserName'>lab-principal-1</Data><Data Name='TargetDomainName'>IDLAB</Data><Data Name='TargetSid'>S-1-5-21-1000000001-1000000002-1000000003-1120</Data><Data Name='SubjectUserName'>lab-principal-2</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    },
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>4725</EventID><Version>0</Version><Level>0</Level><Task>13824</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:02.0000000Z'/><EventRecordID>2</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='TargetUserName'>lab-principal-3</Data><Data Name='TargetDomainName'>IDLAB</Data><Data Name='TargetSid'>S-1-5-21-1000000001-1000000002-1000000003-1121</Data><Data Name='SubjectUserName'>lab-principal-2</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    },
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>4725</EventID><Version>0</Version><Level>0</Level><Task>13824</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:03.0000000Z'/><EventRecordID>3</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='TargetUserName'>lab-principal-4</Data><Data Name='TargetDomainName'>IDLAB</Data><Data Name='TargetSid'>S-1-5-21-1000000001-1000000002-1000000003-1122</Data><Data Name='SubjectUserName'>lab-principal-2</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  },
+  {
+   "name": "control minimized native Windows EventChannel capture c3685562",
+   "phase": "control",
+   "origin": "native-xml-redacted:c3685562",
+   "events": [
+    {
+     "event": "{\"Message\": \"\", \"Event\": \"<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Security-Auditing' Guid='{54849625-5478-4994-a5ba-3e3b0328c30d}'/><EventID>4725</EventID><Version>0</Version><Level>0</Level><Task>13824</Task><Opcode>0</Opcode><Keywords>0x8020000000000000</Keywords><TimeCreated SystemTime='2026-11-29T00:00:04.0000000Z'/><EventRecordID>4</EventRecordID><Channel>Security</Channel><Computer>lab-dc.example.test</Computer></System><EventData><Data Name='TargetUserName'>lab-principal-5</Data><Data Name='TargetDomainName'>IDLAB</Data><Data Name='TargetSid'>S-1-5-21-1000000001-1000000002-1000000003-1123</Data><Data Name='SubjectUserName'>lab-principal-2</Data></EventData></Event>\"}",
+     "location": "EventChannel",
+     "log_format": "eventchannel"
+    }
+   ]
+  }
+ ]
+}

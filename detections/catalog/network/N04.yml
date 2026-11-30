@@ -1,0 +1,40 @@
+id: N04
+title: UDP datagram to a non-approved domain controller port
+version: 1.0.0
+status: production
+platform: network
+category: policy
+objective: Detect a workstation sending UDP to a DC port outside the allowlist.
+telemetry:
+  source: Passive Suricata 8.0.8 sensor on virbr-idlab, EVE JSON read by the manager
+  events: ["Suricata udp alert 9900204 with soc_sensor idlab-bridge"]
+  prerequisites: [Bridge sensor running (scripts/host/privileged-setup.sh), manager reads /var/log/soc-sensor/eve.json]
+severity: medium
+mitre: []
+mitre_note: A single policy violation does not establish a technique.
+rule:
+  id: "100704"
+  level: 7
+  xml: |
+    <rule id="100704" level="7">
+      <if_sid>86601</if_sid>
+      <field name="alert.signature_id">^9900204$</field>
+      <field name="soc_sensor">^idlab-bridge$</field>
+      <description>SOC network: $(alert.signature) from $(src_ip) to $(dest_ip):$(dest_port)</description>
+      <group>suricata,soc_network,</group>
+    </rule>
+validation:
+  method: native-sensor
+  exercise: workstation:NETWS
+  observer: sensor
+  positive: "UDP datagram from LAB-WS01 to LAB-DC01:15941."
+  control: "UDP datagram to LAB-DC01:123 (NTP), which is allowlisted."
+  evidence:
+    positive: {data.alert.signature_id: "^9900204$", data.dest_port: "^15941$"}
+    control: {data.event_type: "^flow$", data.src_ip: "^192\\.168\\.221\\.20$", data.dest_port: "^123$", data.proto: "^UDP$"}
+  offline_test: scripts/sensor_test.py replays the same signature in a private network namespace
+false_positives:
+  - Discovery protocols and misconfigured clients.
+response:
+  - Identify the sending process and compare with the service inventory.
+references: []

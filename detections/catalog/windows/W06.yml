@@ -1,0 +1,37 @@
+id: W06
+title: Windows event log cleared
+version: 1.0.0
+status: production
+platform: windows
+category: defense-evasion
+objective: Detect any event log being cleared, from System 104 or Security 1102.
+telemetry:
+  source: Windows System 104 and Security 1102
+  events: ["System 104 for any channel, or Security 1102"]
+  prerequisites: [System and Security log collection]
+severity: high
+mitre: [T1070.001]
+rule:
+  id: "100506"
+  level: 10
+  xml: |
+    <rule id="100506" level="10">
+      <if_sid>63104,63103,60117</if_sid>
+      <description>SOC lab: Event log cleared on $(win.system.computer): $(win.logFileCleared.channel)</description>
+      <mitre><id>T1070.001</id></mitre>
+      <group>soc_defense_evasion,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W06
+  positive: Write an event to the SOC-Validation log, then clear that log with wevtutil.
+  control: Write the same event without clearing.
+  control_receipt: ledger
+  evidence:
+    positive: {data.win.system.eventID: "^(?:104|1102)$", data.win.system.message: "SOC-Validation log file was cleared"}
+    control: {data.soc_exercise.scenario: "^W06$", data.soc_exercise.phase: "^control$", data.soc_exercise.run: "^{run}$"}
+false_positives:
+  - Imaging and rebuild procedures, and administrators clearing test logs.
+response:
+  - Treat as evidence destruction until explained. Identify the actor and preserve forwarded copies of the cleared log.
+references: ["https://attack.mitre.org/techniques/T1070/001/"]

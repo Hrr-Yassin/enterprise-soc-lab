@@ -1,0 +1,40 @@
+id: N02
+title: DNS query sent to a non-approved resolver
+version: 1.0.0
+status: production
+platform: network
+category: policy
+objective: Detect a lab client sending DNS to anything other than the domain controller.
+telemetry:
+  source: Passive Suricata 8.0.8 sensor on virbr-idlab, EVE JSON read by the manager
+  events: ["Suricata dns alert 9900202 with soc_sensor idlab-bridge"]
+  prerequisites: [Bridge sensor running (scripts/host/privileged-setup.sh), manager reads /var/log/soc-sensor/eve.json]
+severity: medium
+mitre: []
+mitre_note: Resolver choice is a policy control; tunnelling would need payload analysis to claim T1071.004.
+rule:
+  id: "100702"
+  level: 8
+  xml: |
+    <rule id="100702" level="8">
+      <if_sid>86601</if_sid>
+      <field name="alert.signature_id">^9900202$</field>
+      <field name="soc_sensor">^idlab-bridge$</field>
+      <description>SOC network: $(alert.signature) from $(src_ip) to $(dest_ip):$(dest_port)</description>
+      <group>suricata,soc_network,</group>
+    </rule>
+validation:
+  method: native-sensor
+  exercise: workstation:NETWS
+  observer: sensor
+  positive: "{run}.resolver.soc.test sent to 192.0.2.1, which is not a resolver."
+  control: "The same name sent to LAB-DC01."
+  evidence:
+    positive: {data.alert.signature_id: "^9900202$", data.dns: "{run}\\.resolver\\.soc\\.test"}
+    control: {data.event_type: "^dns$", data.dest_ip: "^192\\.168\\.221\\.10$", data.dns.rrname: "^{run}\\.resolver\\.soc\\.test$"}
+  offline_test: scripts/sensor_test.py replays the same signature in a private network namespace
+false_positives:
+  - Hard-coded public resolvers in applications or VPN clients.
+response:
+  - Find the process and its configuration, and block outbound DNS except to approved resolvers.
+references: []

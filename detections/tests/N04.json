@@ -1,0 +1,29 @@
+{
+ "detection": "N04",
+ "cases": [
+  {
+   "name": "positive native capture 582a8b44",
+   "phase": "positive",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:03:19.900765+0000\",\"flow_id\":2179906764715731,\"in_iface\":\"virbr-idlab\",\"event_type\":\"alert\",\"src_ip\":\"192.0.2.20\",\"src_port\":60633,\"dest_ip\":\"192.0.2.10\",\"dest_port\":15941,\"proto\":\"UDP\",\"ip_v\":4,\"pkt_src\":\"wire/pcap\",\"community_id\":\"1:+wVJzAfMPhFuZracm9kOUeG21oY=\",\"alert\":{\"action\":\"allowed\",\"gid\":1,\"signature_id\":9900204,\"rev\":1,\"signature\":\"SOC LAB UDP datagram to a non-approved domain controller port\",\"category\":\"Potential Corporate Privacy Violation\",\"severity\":1,\"metadata\":{\"soc_detection\":[\"NET-04\"]}},\"app_proto\":\"failed\",\"direction\":\"to_server\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":75,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:03:19.900765+0000\",\"src_ip\":\"192.0.2.20\",\"dest_ip\":\"192.0.2.10\",\"src_port\":60633,\"dest_port\":15941},\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  },
+  {
+   "name": "control native capture 582a8b44",
+   "phase": "control",
+   "origin": "native:582a8b44",
+   "events": [
+    {
+     "event": "{\"timestamp\":\"2026-11-29T03:02:05.209402+0000\",\"flow_id\":834521966703789,\"in_iface\":\"virbr-idlab\",\"event_type\":\"flow\",\"src_ip\":\"192.0.2.20\",\"src_port\":65520,\"dest_ip\":\"192.0.2.10\",\"dest_port\":123,\"ip_v\":4,\"proto\":\"UDP\",\"app_proto\":\"failed\",\"flow\":{\"pkts_toserver\":1,\"pkts_toclient\":0,\"bytes_toserver\":75,\"bytes_toclient\":0,\"start\":\"2026-11-29T03:01:30.784126+0000\",\"end\":\"2026-11-29T03:01:30.784126+0000\",\"age\":0,\"state\":\"new\",\"reason\":\"timeout\",\"alerted\":false},\"community_id\":\"1:pgDQTepdj2xyft4R1+mU6gH+J+0=\",\"soc_sensor\":\"idlab-bridge\"}",
+     "location": "/var/log/soc-sensor/eve.json",
+     "log_format": "json"
+    }
+   ]
+  }
+ ]
+}

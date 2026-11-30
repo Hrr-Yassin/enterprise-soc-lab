@@ -1,0 +1,37 @@
+id: L04
+title: Transient systemd service outside the job naming policy
+version: 1.1.0
+status: production
+platform: linux
+category: persistence
+objective: Detect a transient lab job started under a name outside the approved inventory prefix.
+telemetry:
+  source: systemd journal via rsyslog
+  events: ["systemd 'Started soc-lab-<name>.service - SOC lab job <name>'"]
+  prerequisites: [rsyslog forwards systemd to /var/log/soc-lab/system.log]
+severity: medium
+mitre: [T1543.002]
+rule:
+  id: "100105"
+  level: 8
+  xml: |
+    <rule id="100105" level="8">
+      <if_sid>40700</if_sid>
+      <match type="pcre2">^Started (?:soc-lab-([a-z0-9-]+)\.service - )?SOC lab job (?!inventory-)(?(1)\1|[a-z0-9-]+)\.?$</match>
+      <description>SOC lab: A transient systemd service started outside the lab job policy</description>
+      <mitre><id>T1543.002</id></mitre>
+      <group>systemd,soc_integrity,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:D05
+  positive: systemd-run starts soc-lab-sandbox-{run} as a no-op.
+  control: systemd-run starts soc-lab-inventory-{run}, an approved prefix.
+  evidence:
+    positive: {full_log: "Started soc-lab-sandbox-{run}\\.service"}
+    control: {full_log: "Started soc-lab-inventory-{run}\\.service"}
+false_positives:
+  - New maintenance jobs that have not been added to the naming policy yet.
+response:
+  - Inspect the unit, its parent and command, and whether it recurs before disabling anything.
+references: ["https://attack.mitre.org/techniques/T1543/002/"]

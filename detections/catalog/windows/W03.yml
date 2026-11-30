@@ -1,0 +1,37 @@
+id: W03
+title: Service installed with a binary in a user-writable path
+version: 1.0.0
+status: production
+platform: windows
+category: persistence
+objective: Detect a new service whose binary lives under Users, ProgramData, AppData or Temp.
+telemetry:
+  source: Windows System 7045 (Service Control Manager)
+  events: ["7045 with ImagePath in a user-writable directory"]
+  prerequisites: [System log collection]
+severity: high
+mitre: [T1543.003]
+rule:
+  id: "100503"
+  level: 10
+  xml: |
+    <rule id="100503" level="10">
+      <if_sid>61138</if_sid>
+      <field name="win.eventdata.imagePath" type="pcre2">(?i)\\\\(?:Users|AppData|Temp|ProgramData\\\\(?!Microsoft))\\\\</field>
+      <description>SOC lab: Service $(win.eventdata.serviceName) installed from a user-writable path</description>
+      <mitre><id>T1543.003</id></mitre>
+      <group>soc_persistence,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:W03
+  positive: sc.exe creates SocVal{run}p with binPath C:\Users\Public\soc-{run}-svc.exe (never started).
+  control: sc.exe creates SocVal{run}c with binPath under C:\Program Files\SocLab.
+  evidence:
+    positive: {data.win.system.eventID: "^7045$", data.win.eventdata.imagePath: "(?i)Users.{1,4}Public.{1,4}soc-{run}-svc\\.exe"}
+    control: {data.win.system.eventID: "^7045$", data.win.eventdata.imagePath: "(?i)Program Files.{1,4}SocLab.{1,4}soc-{run}-svc\\.exe"}
+false_positives:
+  - Per-user updaters that register services from ProgramData subfolders.
+response:
+  - Inspect the binary and creator, set the service to disabled, preserve the file and remove the service once triaged.
+references: ["https://attack.mitre.org/techniques/T1543/003/"]

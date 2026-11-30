@@ -1,0 +1,37 @@
+id: L08
+title: Account added to a privileged Linux group
+version: 1.0.0
+status: production
+platform: linux
+category: privilege-escalation
+objective: Detect group changes that grant administrative or raw-device access on Linux.
+telemetry:
+  source: shadow-utils gpasswd via rsyslog
+  events: ["gpasswd 'user X added by Y to group Z' decoded by the stock gpasswd decoder"]
+  prerequisites: [rsyslog forwards gpasswd and usermod to /var/log/soc-lab/system.log]
+severity: high
+mitre: [T1098]
+rule:
+  id: "100208"
+  level: 10
+  xml: |
+    <rule id="100208" level="10">
+      <if_sid>2960,2961</if_sid>
+      <field name="group" type="pcre2">^(?:sudo|wheel|adm|root|shadow|disk|docker|lxd|sys)$</field>
+      <description>SOC lab: $(dstuser) added to privileged Linux group $(group)</description>
+      <mitre><id>T1098</id></mitre>
+      <group>soc_identity,soc_privilege,</group>
+    </rule>
+validation:
+  method: native
+  exercise: linux:L08
+  positive: gpasswd adds the fixture soc-member to sudo. Cleanup removes it.
+  control: gpasswd adds soc-member to the unprivileged users group.
+  evidence:
+    positive: {full_log: "soc-member added by root to group sudo"}
+    control: {full_log: "soc-member added by root to group users"}
+false_positives:
+  - Approved onboarding of administrators, which should carry a change reference.
+response:
+  - Verify the approval, review recent sudo use by the account and remove the membership if unapproved.
+references: ["https://attack.mitre.org/techniques/T1098/"]

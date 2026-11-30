@@ -1,0 +1,42 @@
+id: N03
+title: Connection attempt to a non-approved domain controller service
+version: 1.0.0
+status: production
+platform: network
+category: policy
+objective: Detect a workstation opening TCP to a DC port outside the AD service allowlist.
+telemetry:
+  source: Passive Suricata 8.0.8 sensor on virbr-idlab, EVE JSON read by the manager
+  events: ["Suricata tcp alert 9900203 with soc_sensor idlab-bridge"]
+  prerequisites: [Bridge sensor running (scripts/host/privileged-setup.sh), manager reads /var/log/soc-sensor/eve.json]
+severity: medium
+mitre: []
+mitre_note: A single policy violation does not establish a technique; repeated attempts are N07.
+rule:
+  id: "100703"
+  level: 8
+  xml: |
+    <rule id="100703" level="8">
+      <if_sid>86601</if_sid>
+      <field name="alert.signature_id">^9900203$</field>
+      <field name="soc_sensor">^idlab-bridge$</field>
+      <description>SOC network: $(alert.signature) from $(src_ip) to $(dest_ip):$(dest_port)</description>
+      <group>suricata,soc_network,</group>
+    </rule>
+validation:
+  method: native-sensor
+  exercise: workstation:NETWS
+  observer: sensor
+  positive: "TCP connection attempt from LAB-WS01 to LAB-DC01:4444."
+  control: "Connection to LAB-DC01:445 (SMB), which is allowlisted."
+  overlaps: [N07]
+  overlap_evidence: {data.dest_port: "^(?:70(?:0[1-9]|1[0-2])|710[1-3])$"}
+  evidence:
+    positive: {data.alert.signature_id: "^9900203$", data.dest_port: "^4444$"}
+    control: {data.event_type: "^flow$", data.src_ip: "^192\\.168\\.221\\.20$", data.dest_port: "^445$"}
+  offline_test: scripts/sensor_test.py replays the same signature in a private network namespace
+false_positives:
+  - New services on the DC that are not yet allowlisted.
+response:
+  - Check which process opened the connection (Sysmon 3 on the client) and whether the DC listens there.
+references: []

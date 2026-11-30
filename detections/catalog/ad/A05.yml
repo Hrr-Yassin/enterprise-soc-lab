@@ -1,0 +1,38 @@
+id: A05
+title: Kerberos pre-authentication disabled on an account
+version: 1.0.0
+status: production
+platform: ad
+category: credential-access
+objective: Detect an account change that sets "Do not require Kerberos preauthentication", which makes it AS-REP roastable.
+telemetry:
+  source: Windows Security 4738 on the domain controller
+  events: ["4738 whose UserAccountControl change list includes %%2096 ('Don't Require Preauth' - Enabled)"]
+  prerequisites: [User Account Management success auditing on DCs]
+severity: high
+mitre: [T1558.004]
+rule:
+  id: "100605"
+  level: 11
+  xml: |
+    <rule id="100605" level="11">
+      <if_sid>60110</if_sid>
+      <field name="win.system.eventID">^4738$</field>
+      <field name="win.eventdata.userAccountControl" type="pcre2">%%2096</field>
+      <description>SOC lab: Kerberos pre-authentication disabled for $(win.eventdata.targetUserName)</description>
+      <mitre><id>T1558.004</id></mitre>
+      <group>soc_identity,soc_ad,soc_kerberos,</group>
+    </rule>
+validation:
+  method: native
+  exercise: dc:A05
+  positive: Set-ADAccountControl -DoesNotRequirePreAuth on the disabled fixture socval-asrep. Cleanup restores it.
+  control: Change only the description of socval-asrep (4738 without a UAC change, and 5136 through the OU audit rule).
+  evidence:
+    positive: {data.win.system.eventID: "^4738$", data.win.eventdata.targetUserName: "^socval-asrep$", data.win.eventdata.userAccountControl: "%%2096"}
+    control: {data.win.system.eventID: "^5136$", data.win.eventdata.objectDN: "^CN=socval-asrep,", data.win.eventdata.attributeValue: "control {run}$"}
+false_positives:
+  - Rare legacy integrations that cannot perform pre-authentication.
+response:
+  - Re-enable pre-authentication, reset the account secret and review AS-REQ (4768) activity for the account.
+references: ["https://attack.mitre.org/techniques/T1558/004/"]
