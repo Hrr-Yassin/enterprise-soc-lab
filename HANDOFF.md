@@ -1,16 +1,14 @@
 # Release handoff
 
-Use the [acceptance record](PROGRESS.md) for the release scope and remaining live checks.
+The acceptance record captures the verified release and the single-host limits. [Acceptance](PROGRESS.md)
 
-- [x] Preserve the 41 accepted native scenarios, the 26 ATT&CK mappings, ten executed hunts, and retained recovery, TI, and RBAC verdicts.
-- [x] Check strict catalog validation, generated-rule parity, receipt handling, local regressions, and the saved manager rules.
-- [x] Review the public Chromium evidence and add the retained hunting dashboard capture.
-- [x] Confirm recent monitor and triage success, three active agents, Filebeat output, and fresh DNS, flow and sensor stats from readable host evidence.
-- [ ] Restore repository write access, publish the reviewed branch, and confirm the disposable Wazuh replay and Suricata harness in GitHub Actions before merge.
-- [ ] Reconfirm guest identity, current intake, the scheduler, and remaining UI views from the authorized lab host when access is restored.
+- [x] Preserve the 41 native detections, 26 ATT&CK mappings, ten hunts and retained recovery results.
+- [x] Confirm the existing VM identities, active agents, native channels, bridge EVE, manager rules, and scheduled job results.
+- [x] Verify 78 exact-receipt replay cases, 14 Suricata checks, and 36 automated tests.
+- [x] Verify live scoped response approval with read-only collection and the retained containment rollback.
+- [x] Measure 36,000 of 36,000 unique indexed events during a 180-second run at 200 EPS.
+- [x] Capture and review the operational dashboards in visible Chromium.
 
-GitHub returned HTTP 403 for writes and the sandbox could not resolve GitHub through Git over HTTPS. Publication, PR checks, merge, and README rendering therefore remain blocked. The owner has already authorized publication after the required checks pass.
+The public branch contains the reviewed defensive source, sample network values and curated evidence. Raw telemetry, native exercise sources, access materials, and unreviewed screenshots are held in private lab storage. [Release pull request](https://github.com/Hrr-Yassin/enterprise-soc-lab/pull/2)
 
-The public tree uses example network values and reviewed telemetry fixtures. The native campaign sources, raw records, access materials, and additional dashboard captures are kept in private lab storage. Publication uses the reviewed defensive tree on `feature/soc-operational-upgrade`.
-
-Start any fresh lab checks with the existing guests. Check the dedicated `soc-linux` guest separately with `scripts/linux_vm.sh status`, then verify `win11` and `idlab-dc01` in libvirt. Use read-only health, index, and service-bus checks first. Run containment, restart, or other disruptive exercises only in an authorized window.
+Start future lab checks with the existing guests. Check the dedicated `soc-linux` guest with `scripts/linux_vm.sh status` and verify `win11` and `idlab-dc01` in libvirt. Use read-only health and intake checks first. Require explicit authorization for disruptive containment and restarts.
